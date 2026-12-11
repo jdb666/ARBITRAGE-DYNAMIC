@@ -1,0 +1,89 @@
+\section{Dérive des paramètres et analogie avec Heath--Jarrow--Morton}
+\label{sec:hjm}
+
+L'\cref{ex:piege} montre que la condition dynamique corrige les paramètres de la date $t$ par
+un terme d'ordre deux. Cette section donne la forme exacte de cette correction en chaque
+nœud. Elle montre que les paramètres $\alpha$ jouent le rôle des taux forward du cadre de
+Heath--Jarrow--Morton~\citenr{HJM1992}.
+
+\subsection{Prix des nœuds et paramètres cotés}
+
+Soit $z\in V_k$ un nœud de profondeur $k\ge1$. Le \emph{prix du nœud} $z$ à la date $t\le k$
+est le prix de la digitale de chemin $\ind\{S_{0:k}=z\}$ :
+\[
+\rho_t(z)=\Pt_t\bigl(\Om(z)\bigr),\qquad \rho_k(z)=\ind\{S_{0:k}=z\}.
+\]
+Il est non nul si et seulement si $S_{0:t}=z_{0:t}$. Pour un nœud interne $z$ ($k<N$) et
+$t\le k$, le paramètre coté en $t$ au nœud $z$ est
+$\alpha_t(z)=\rho_t(z{+})/\rho_t(z)$ sur l'événement $\{S_{0:t}=z_{0:t}\}$. C'est un rapport
+de deux prix. À la date $k$, sur l'événement $\{S_{0:k}=z\}$, le paramètre $\alpha_k(z)$ est
+la probabilité de hausse cotée au nœud atteint.
+
+\begin{proposition}[Dérive des paramètres]\label{prop:hjm}
+Supposons les conditions du \cref{thm:principal} satisfaites et soit $Q$ la probabilité
+correspondante. Soit $z\in V_k$ un nœud interne avec $k\ge1$.
+\begin{enumerate}[label=(\alph*)]
+\item Le processus $(\rho_t(z))_{0\le t\le k}$ est une $Q$-martingale.
+\item Pour $t\le k$, sur l'événement $\{S_{0:t}=z_{0:t}\}$,
+  \begin{equation}\label{eq:forward}
+  \alpha_t(z)=\E_Q\bigl[\alpha_k(z)\mid\Gc_t,\ S_{0:k}=z\bigr].
+  \end{equation}
+  Le processus $(\alpha_t(z))_{t\le k}$ est donc une martingale sous la probabilité
+  conditionnelle $Q^z=Q(\,\cdot\mid S_{0:k}=z)$.
+\item Pour $t<k$, notons $B=\{S_{0:t+1}=z_{0:t+1}\}$ et $\E_B$, $\Cov_B$ l'espérance et la
+  covariance sous $Q(\,\cdot\mid\Gc_t,B)$. Sur l'événement $\{S_{0:t}=z_{0:t}\}$,
+  \begin{equation}\label{eq:derive}
+  \E_B\bigl[\alpha_{t+1}(z)\bigr]-\alpha_t(z)
+  =-\frac{\Cov_B\bigl(\alpha_{t+1}(z),\,\rho_{t+1}(z)\bigr)}{\E_B\bigl[\rho_{t+1}(z)\bigr]} .
+  \end{equation}
+\end{enumerate}
+\end{proposition}
+
+La preuve est en \cref{app:preuves}. Le point~(b) se lit ainsi : le paramètre coté
+aujourd'hui en un nœud futur est l'espérance, sous $Q$ conditionnée au passage par ce nœud,
+du paramètre qui sera coté quand le nœud sera atteint. La probabilité $Q^z$ est la mesure
+associée au numéraire $\rho_t(z)$ : la digitale du nœud vaut $1$ à sa maturité $k$ sur
+l'événement $\{S_{0:k}=z\}$, et le changement de numéraire donne la probabilité conditionnelle.
+Le point~(c) donne la dérive sous $Q$ : elle est fixée par la covariance entre le paramètre et
+le prix du nœud. Si $z$ est le nœud suivant ($k=t+1$), alors $\rho_{t+1}(z)=1$ sur $B$, la
+covariance est nulle et l'on retrouve le \cref{cor:barycentre}.
+
+\paragraph{Application à l'\cref{ex:piege}.}
+Pour $z=u{+}=(s_0,s_0+1,s_0+2)$ et $t=0$, on a $B=\{S_1=s_0+1\}$. Sur $B$, la cotation de la
+date $1$ a des paramètres constants $b\in\{a+\gamma,a-\gamma\}$, donc $\rho_1(z)=b$ et
+$\alpha_1(z)=b$. La formule~\eqref{eq:derive} donne
+\[
+\E_B[b]-\alpha_0(z)=-\frac{\Var_B(b)}{\E_B[b]}=-\frac{\gamma^2}{a}=\NumExSixDriftDec .
+\]
+Comme $\E_B[b]=a$, la cotation de départ doit avoir
+$\alpha_0(u{+})=a+\gamma^2/a=\NumExSixAlphaUpDec$, et non $a$.
+
+\paragraph{Analogie avec Heath--Jarrow--Morton.}
+Dans le cadre de~\citenr{HJM1992}, les prix des obligations zéro-coupon actualisés sont des
+martingales sous la probabilité risque-neutre, les taux forward sont des fonctions de rapports
+de prix d'obligations, et leur dérive sous la probabilité risque-neutre est déterminée par
+leurs volatilités. Sous la probabilité forward associée à une maturité, le prix forward
+correspondant est une martingale. Ici, les prix des nœuds $\rho_t(z)$ jouent le rôle des prix
+des obligations, les paramètres $\alpha_t(z)$ celui des prix forward, et $Q^z$ celui de la
+probabilité forward. La relation~\eqref{eq:derive} est la condition de dérive correspondante.
+La version en temps discret sur arbre du cadre HJM se trouve dans~\citenr{HJM1990}.
+
+\subsection{Paramètres locaux et variance future}
+
+Le même raisonnement s'applique aux paramètres locaux~\eqref{eq:dupire-discret}, définis à
+partir des seules RND.
+
+\begin{proposition}[Paramètre local et paramètre futur]\label{prop:loc-esperance}
+Supposons les conditions du \cref{thm:rnd-dynamique} satisfaites et soit $Q$ la probabilité
+correspondante. Pour $t\le T<N$ et $x$ tel que $q_t(T,x)>0$,
+\begin{equation}\label{eq:loc-esperance}
+\aloc_t(T,x)=\E_Q\bigl[\alpha_{\Pt_T}(S_{0:T})\mid\Gc_t,\ S_T=x\bigr].
+\end{equation}
+\end{proposition}
+
+Le paramètre local coté en $t$ au niveau $x$ et à la date $T$ est l'espérance, sous $Q$
+conditionnée à $S_T=x$, du paramètre de hausse qui sera coté à la date $T$ au nœud atteint.
+Comme la variance d'un pas vaut $2\alpha$, la relation~\eqref{eq:loc-esperance} dit que la
+variance locale est l'espérance conditionnelle de la variance instantanée future. C'est
+l'analogue discret d'une propriété classique de la volatilité locale en temps continu, que
+l'on trouve par exemple chez Derman et Kani~\citenr{DermanKani1998}.

@@ -1,0 +1,159 @@
+\section{Critère d'absence d'arbitrage dynamique}
+\label{sec:theoreme}
+
+\subsection{Énoncé}
+
+\begin{theoreme}[Critère d'absence d'arbitrage dynamique]\label{thm:principal}
+Pour un modèle de recalibration (\cref{def:modele}), les assertions suivantes sont
+équivalentes.
+\begin{enumerate}[label=(\roman*)]
+\item Il n'existe pas d'arbitrage dynamique.
+\item Il existe une probabilité $Q$ sur $\Omh$ telle que $Q(\omh)>0$ pour tout $\omh\in\Omh$
+  et, pour tout $t<N$ et tout $\omega\in\Om$,
+  \begin{equation}\label{eq:martingale-ad}
+  \Pt_t(\omega)=\E_Q\bigl[\Pt_{t+1}(\omega)\mid\Gc_t\bigr].
+  \end{equation}
+\item Il existe une probabilité $Q$ sur $\Omh$ telle que $Q(\omh)>0$ pour tout $\omh\in\Omh$
+  et, pour tout $t\le N$ et tout $A\subset\Om$,
+  \begin{equation}\label{eq:mvm}
+  \Pt_t(A)=Q\bigl(S\in A\mid\Gc_t\bigr).
+  \end{equation}
+\item Pour tout $t<N$ et tout $h\in\Hc_t$, il existe des poids $w_h(h')>0$,
+  $h'\in\succs(h)$, tels que
+  \begin{equation}\label{eq:melange-local}
+  \Pt_t(h)=\sum_{h'\in\succs(h)}w_h(h')\,\Pt_{t+1}(h').
+  \end{equation}
+\end{enumerate}
+De plus, sous~(iv), $\sum_{h'\in\succs(h)}w_h(h')=1$ et la probabilité
+\begin{equation}\label{eq:Q-produit}
+Q(\omh)=\prod_{t=0}^{N-1}w_{h_t(\omh)}\bigl(h_{t+1}(\omh)\bigr)
+\end{equation}
+vérifie~(ii) et~(iii). Réciproquement, sous~(ii), les poids
+$w_h(h')=Q(h_{t+1}=h'\mid h_t=h)$ vérifient~(iv).
+\end{theoreme}
+
+La preuve est en \cref{app:preuves}. Ses étapes sont les suivantes. L'équivalence entre~(ii)
+et~(iii) est la propriété de la tour de l'espérance conditionnelle, avec
+$\Pt_N(A)=\ind_A(S)$. L'équivalence entre~(ii) et~(iv) traduit l'espérance conditionnelle sur
+un arbre fini : $\E_Q[X\mid\Gc_t]$ en l'état $h$ est la moyenne des valeurs de $X$ en les
+successeurs de $h$, pondérée par les probabilités de transition. L'implication
+(ii)$\Rightarrow$(i) utilise $\E_Q[G_\theta]=0$ ; l'implication (i)$\Rightarrow$(ii) applique
+le lemme de Stiemke (\cref{lem:stiemke}) à l'espace des gains $G_\theta$.
+
+À la date $N-1$, les successeurs d'un état $h=(v,c)$ sont les trois issues obtenues par les
+trois pas, et $\Pt_N$ est une masse de Dirac. La condition~\eqref{eq:melange-local} y est
+satisfaite avec $w_h(ve)=\Pt_{N-1}(h)(ve)>0$, car $\Pt_{N-1}(h)\in\Me(v)$. Le critère ne
+porte donc que sur les dates $t\le N-2$.
+
+\subsection{Lecture locale du critère}
+
+Fixons $t<N$, un état $h=(v,c_{1:t})\in\Hc_t$ et un pas $e\in\Ec$. Pour
+$h'\in\succs_e(h)$, la cotation $\Pt_{t+1}(h')$ est portée par $\Om(ve)$. En sommant
+l'égalité~\eqref{eq:melange-local} sur les chemins de $\Om(ve)$, puis en divisant par cette
+somme, on obtient deux relations :
+\begin{gather}
+W_h(e):=\sum_{h'\in\succs_e(h)}w_h(h')=\Pt_t(h)\bigl(S_{t+1}=v_t+e\bigr),
+\label{eq:loi-pas}\\
+\Pt_t(h)\bigl(\,\cdot\mid S_{0:t+1}=ve\bigr)=\sum_{h'\in\succs_e(h)}
+\frac{w_h(h')}{W_h(e)}\,\Pt_{t+1}(h').
+\label{eq:melange-conditionnel}
+\end{gather}
+La relation~\eqref{eq:loi-pas} dit que la loi du pas suivant sous $Q$ est la loi cotée en
+$t$. La relation~\eqref{eq:melange-conditionnel} dit que la cotation courante, conditionnée
+au nœud suivant $ve$, est une combinaison convexe à poids strictement positifs des cotations
+possibles en $t+1$ sur cette branche. Pour un ensemble fini de points, l'ensemble de ces
+combinaisons est l'intérieur relatif de leur enveloppe convexe. Le critère s'énonce donc
+ainsi :
+\begin{equation}\label{eq:interieur-relatif}
+\Pt_t(h)\bigl(\,\cdot\mid S_{0:t+1}=ve\bigr)\in
+\operatorname{ri}\operatorname{conv}\bigl\{\Pt_{t+1}(h'):\ h'\in\succs_e(h)\bigr\}
+\quad\text{pour tous } t<N,\ h\in\Hc_t,\ e\in\Ec .
+\end{equation}
+
+\begin{remarque}[Condition et non identité]\label{rem:condition}
+La relation~\eqref{eq:melange-conditionnel} n'est pas une identité. Son membre de gauche est
+la cotation de la date $t$ ; son membre de droite est construit à partir des cotations
+possibles de la date $t+1$ et de poids inconnus. Elle peut ne pas avoir de solution à poids
+positifs. Si $\succs_e(h)$ contient un seul état $h'$, elle impose
+$\Pt_{t+1}(h')=\Pt_t(h)(\,\cdot\mid S_{0:t+1}=ve)$, c'est-à-dire la compatibilité.
+\end{remarque}
+
+\subsection{Deux propriétés de martingale}
+
+Le critère combine deux propriétés de martingale de natures différentes.
+\begin{enumerate}[label=(\alph*)]
+\item \emph{Pour chaque date, en la variable chemin.} Pour chaque $t$ et chaque état $h$,
+  le cours $S$ est une martingale sous la probabilité $\Pt_t(h)$ : c'est la condition
+  $\Pt_t(h)\in\Mc(v)$ de la \cref{def:martingale}. Elle ne fait intervenir qu'une
+  cotation ; c'est la condition statique.
+\item \emph{Pour chaque chemin, en la variable date.} Pour chaque $\omega\in\Om$, le
+  processus réel $t\mapsto\Pt_t(\omega)$, prix du titre $\ind_\omega$, est une martingale
+  sous $Q$ pour la filtration $(\Gc_t)$, avec la même $Q$ pour tous les $\omega$ : c'est la
+  condition~\eqref{eq:martingale-ad}. Elle relie les cotations de dates différentes ;
+  c'est la condition dynamique.
+\end{enumerate}
+La propriété~(a) n'implique pas la propriété~(b) : dans l'\cref{ex:strategie} (cas
+« Dét. »), chaque cotation est une probabilité martingale qui charge chaque chemin, et il
+existe un arbitrage. Sous~(b), la relation~\eqref{eq:mvm} et la propriété~(a) impliquent que
+$S$ est une $Q$-martingale : $\E_Q[S_{t+1}\mid\Gc_t]=\E_{\Pt_t}[S_{t+1}]=s_t$.
+
+\subsection{Rôle de la probabilité \texorpdfstring{$Q$}{Q}}
+
+La probabilité $Q$ n'est pas une probabilité d'occurrence des scénarios ; le modèle n'en
+contient pas. C'est un système de prix pour le marché dynamique : sous $Q$, tous les prix
+cotés sont des martingales. L'image de $Q$ par l'application $\omh\mapsto S(\omh)$ est
+$\Pt_0$, car~\eqref{eq:mvm} en $t=0$ donne $\Pt_0(A)=Q(S\in A)$. La probabilité $Q$
+prolonge donc $\Pt_0$ des chemins aux issues (chemin, étiquettes) ; elle n'est pas unique en
+général (\cref{ex:trois-valeurs}).
+
+Le lien avec l'arbitrage est le suivant. Si $Q$ vérifie~(ii), chaque terme
+de~\eqref{eq:gain} a une espérance nulle sous $Q$, car $\theta_t(h_t)$ est connu en $t$ et
+l'accroissement des prix a une espérance conditionnelle nulle ; donc $\E_Q[G_\theta]=0$. Une
+variable positive ou nulle d'espérance nulle sous une probabilité qui charge chaque issue est
+nulle partout. Aucune stratégie n'est donc un arbitrage. Réciproquement, s'il n'existe pas
+d'arbitrage, l'espace des gains ne rencontre le cône positif qu'en $0$, et le lemme de Stiemke
+fournit un vecteur strictement positif orthogonal à tous les gains ; normalisé, c'est $Q$.
+
+\subsection{Conséquences}
+
+\begin{corollaire}[Recalibration déterministe incompatible]\label{cor:deterministe}
+Supposons qu'il existe $t<N-1$, $h=(v,c_{1:t})\in\Hc_t$ et $e\in\Ec$ tels que
+$\succs_e(h)=\{h'\}$ et $\Pt_{t+1}(h')\neq\Pt_t(h)(\,\cdot\mid S_{0:t+1}=ve)$. Il existe
+alors un arbitrage dynamique. En particulier, toute règle de recalibration déterministe qui
+n'est pas compatible admet un arbitrage.
+\end{corollaire}
+
+La preuve construit l'arbitrage : en l'état $h$, acheter une unité de $\ind_\omega$ et vendre
+$\kappa=\Pt_t(h)(\omega\mid S_{0:t+1}=ve)$ unités de la digitale $\ind\{S_{0:t+1}=ve\}$, pour
+un chemin $\omega\in\Om(ve)$ tel que $\Pt_{t+1}(h')(\omega)>\kappa$. Ce portefeuille coûte
+$0$ en $t$ et vaut $\Pt_{t+1}(h')(\omega)-\kappa>0$ en $t+1$ sur la branche $ve$, et $0$ sur
+les autres branches.
+
+\begin{corollaire}[Moyenne au premier nœud]\label{cor:barycentre}
+Sous les conditions du \cref{thm:principal}, pour $t<N-1$, $h=(v,c_{1:t})\in\Hc_t$ et
+$e\in\Ec$,
+\begin{equation}\label{eq:barycentre}
+\alpha_{\Pt_t(h)}(ve)=\sum_{h'\in\succs_e(h)}\frac{w_h(h')}{W_h(e)}\,
+\alpha_{\Pt_{t+1}(h')}(ve).
+\end{equation}
+\end{corollaire}
+
+Le paramètre coté en $t$ au nœud suivant est la moyenne, sous $Q$, des paramètres qui
+pourront être cotés en $t+1$ en ce nœud. Cette relation découle
+de~\eqref{eq:melange-conditionnel} et de la linéarité de~\eqref{eq:alpha-melange} au nœud
+racine du sous-arbre. Elle est nécessaire mais pas suffisante : aux nœuds plus profonds, les
+paramètres du mélange sont pondérés par les masses des nœuds. L'\cref{ex:piege} construit un
+arbitrage alors que~\eqref{eq:barycentre} est satisfaite, et la \cref{sec:hjm} donne la
+condition exacte en chaque nœud.
+
+\subsection{Le cas \texorpdfstring{$N=2$}{N=2}}
+
+Pour $N=2$, les états de la date $1$ sont les couples $(e,c)$ formés du premier pas et de
+l'étiquette ; notons $R_{e,c}\in\Me((s_0,s_0+e))$ la cotation correspondante. Le critère ne
+porte que sur la date $0$ et s'écrit : il existe des poids $w(e,c)>0$ tels que
+\begin{equation}\label{eq:critere-N2}
+\Pt_0=\sum_{e\in\Ec}\ \sum_{c}w(e,c)\,R_{e,c}.
+\end{equation}
+D'après~\eqref{eq:loi-pas}, les poids vérifient $\sum_c w(e,c)=\Pt_0(S_1=s_0+e)$. La
+probabilité $Q$ correspondante vaut
+$Q(\omega,c)=w(\omega_1-s_0,c)\,R_{\omega_1-s_0,c}(\omega)$.

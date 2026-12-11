@@ -1,0 +1,116 @@
+\section{Calibration jointe des cotations et de la règle}
+\label{sec:calibration}
+
+Cette section examine si l'on peut calibrer, à partir des données, à la fois les cotations
+$\Pt_t$ et la règle de recalibration, et donc tester le critère du \cref{thm:principal}.
+
+\subsection{Données observées et non-identifiabilité}
+
+À chaque date $t$, on observe le début $s_{0:t}$ du chemin et une seule cotation, celle de
+l'état réalisé. Sur l'arbre d'information, les données forment donc une seule branche. Les
+autres cotations possibles (les alternatives) ne sont jamais observées. Or le critère porte
+sur les alternatives en chaque état.
+
+\begin{proposition}[Non-identifiabilité]\label{prop:non-identifiable}
+Soit $s\in\Om$ et une suite de cotations $\Pt_t\in\Me(s_{0:t})$, $0\le t\le N-1$. Il existe un
+modèle de recalibration fini qui satisfait les conditions du \cref{thm:principal} et dont une
+issue porte le chemin $s$ et les cotations $\Pt_1,\dots,\Pt_{N-1}$.
+\end{proposition}
+
+La preuve est la construction du \cref{thm:robuste} (\cref{app:preuves}). Deux conséquences
+en découlent. D'une part, aucune suite de cotations observées ne prouve un arbitrage : il
+faut une hypothèse sur les alternatives. D'autre part, les cotations observées
+n'identifient pas la règle de recalibration ; plusieurs modèles, avec des probabilités $Q$
+différentes, sont compatibles avec les mêmes données.
+
+Trois sources d'information peuvent réduire cette indétermination :
+\begin{enumerate}[label=(\alph*)]
+\item un modèle des alternatives, par exemple une famille paramétrique de cotations
+  possibles en chaque état ;
+\item des instruments dont le paiement dépend de prix futurs, comme l'instrument $Y$ de
+  l'\cref{ex:trois-valeurs} ; en pratique, des options sur volatilité implicite, des options
+  à départ différé ou des options sur l'indice VIX, qui dépend des prix futurs d'options ;
+\item un critère de sélection, comme la minimisation d'une entropie relative.
+\end{enumerate}
+
+\subsection{Formulation convexe à dictionnaire variable}
+
+Fixons une date $t$, un état $h=(v,c_{1:t})$ et un pas $e$. Supposons que l'on cherche $J$
+cotations possibles $R_1,\dots,R_J\in\Me(ve)$ en $t+1$ et leurs poids $w_1,\dots,w_J>0$. Le
+critère~\eqref{eq:melange-local} restreint à la branche $ve$ s'écrit
+$\sum_jw_jR_j=\Pt_t(h)|_{\Om(ve)}$ ; il est bilinéaire en $(w,R)$. Le changement de
+variables
+\begin{equation}\label{eq:mu}
+\mu_j=w_j\,R_j\qquad(\text{mesure positive sur }\Om(ve),\ \mu_j(\Om(ve))=w_j)
+\end{equation}
+rend toutes les contraintes linéaires en $(\mu_1,\dots,\mu_J)$ :
+\begin{align}
+&\textstyle\sum_{j=1}^J\mu_j=\Pt_t(h)|_{\Om(ve)}, \label{eq:L1}\\
+&\rho_{\mu_j}(z{+})=\rho_{\mu_j}(z{-})\quad\text{pour tout nœud interne } z\succeq ve,
+  \label{eq:L2}\\
+&\textstyle\sum_{\omega}\mu_{\bar\jmath}(\omega)\,H_i(\omega)
+  =\bar\pi_i\sum_{\omega}\mu_{\bar\jmath}(\omega),\quad i=1,\dots,I. \label{eq:L3}
+\end{align}
+La contrainte~\eqref{eq:L1} est le mélange ; \eqref{eq:L2} est la propriété de martingale de
+chaque cotation, homogène et donc insensible à la normalisation ; \eqref{eq:L3} calibre la
+cotation réalisée $R_{\bar\jmath}$ aux prix observés $\bar\pi_i$ des instruments $H_i$. Les
+poids et les cotations se retrouvent par
+\[
+w_j=\mu_j\bigl(\Om(ve)\bigr),\qquad R_j=\mu_j/w_j .
+\]
+Un critère de la forme $\sum_jw_j\,f(R_j)$, avec $f$ convexe, devient
+\[
+\sum_{j=1}^J\mu_j\bigl(\Om(ve)\bigr)\,f\Bigl(\frac{\mu_j}{\mu_j(\Om(ve))}\Bigr) ;
+\]
+c'est une somme de fonctions perspectives de $f$, conjointement convexe en
+$(\mu_1,\dots,\mu_J)$. Ce changement de variables est celui de la formulation
+de Benamou et Brenier~\citenr{BenamouBrenier2000} du transport optimal, où le couple densité--vitesse
+$(\rho,v)$ est remplacé par le couple densité--moment $(\rho,\rho v)$.
+
+\begin{remarque}[Faisabilité triviale]\label{rem:faisabilite}
+Sans contrainte sur les alternatives, le problème~\eqref{eq:L1}--\eqref{eq:L3} est toujours
+faisable avec $J=2$ : la construction~\eqref{eq:R2} fournit $R_2$. Le problème n'a donc de
+contenu que si l'on restreint les alternatives (source~(a)) ou si l'on ajoute des instruments
+sur prix futurs (source~(b)).
+\end{remarque}
+
+\subsection{Sélection entropique à dictionnaire fixé}
+\label{sec:entropie}
+
+Supposons maintenant les cotations possibles fixées : le modèle $(\Omh,\Pt)$ est donné et
+seule $Q$ est inconnue. Les conditions~\eqref{eq:martingale-ad} s'écrivent
+\[
+\E_Q\bigl[\ind\{h_t=h\}\,\bigl(\Pt_{t+1}(\omega)-\Pt_t(h)(\omega)\bigr)\bigr]=0
+\qquad\text{pour tous } t<N,\ h\in\Hc_t,\ \omega\in\Om ;
+\]
+elles sont linéaires en le vecteur $(Q(\omh))_{\omh}$. Étant donnée une probabilité de
+référence $Q_{\mathrm{ref}}$ sur $\Omh$ qui charge chaque issue, on choisit
+\begin{equation}\label{eq:entropie}
+Q^\star=\operatorname*{arg\,min}\Bigl\{\KL(Q\,\|\,Q_{\mathrm{ref}})
+=\sum_{\omh}Q(\omh)\log\frac{Q(\omh)}{Q_{\mathrm{ref}}(\omh)}\ :\
+Q \text{ probabilité vérifiant~\eqref{eq:martingale-ad}}\Bigr\}.
+\end{equation}
+
+\begin{proposition}[Sélection entropique]\label{prop:entropie}
+Si l'ensemble des probabilités qui vérifient~\eqref{eq:martingale-ad} est non vide,
+le problème~\eqref{eq:entropie} a une solution unique $Q^\star$. Si cet ensemble contient une
+probabilité qui charge chaque issue, alors $Q^\star$ charge chaque issue.
+\end{proposition}
+
+La seconde affirmation est importante : le \cref{thm:principal} demande une $Q$ qui charge
+chaque issue, et la sélection entropique n'introduit pas de masse nulle. Elle découle de la
+géométrie des projections entropiques étudiée par Csiszár~\citenr{Csiszar1975} ; la preuve en
+\cref{app:preuves} est directe, en dimension finie. Les conditions d'optimalité donnent une
+solution de forme de Gibbs, $Q^\star(\omh)\propto Q_{\mathrm{ref}}(\omh)\exp(\langle
+\lambda,F(\omh)\rangle)$ où $F$ est le vecteur des fonctions des contraintes ; les
+projections de Bregman itérées~\citenr{BCCNP2015} la calculent. Ce calcul n'a pas été mis en
+œuvre ici au-delà de l'exemple suivant.
+
+\paragraph{Application à l'\cref{ex:trois-valeurs}.}
+Les contraintes fixent toutes les probabilités $Q(\omh)$ sauf le paramètre $p_1$. Prenons pour
+$Q_{\mathrm{ref}}$ la probabilité qui a les mêmes valeurs fixées et qui donne, sur la branche
+$S_1=s_0+1$, le poids $\tfrac13$ à chaque étiquette. Alors
+$\KL(Q\,\|\,Q_{\mathrm{ref}})=Q(S_1=s_0+1)\,\KL\bigl((p_1,1-2p_1,p_1)\,\|\,
+(\tfrac13,\tfrac13,\tfrac13)\bigr)$. Le minimum est atteint en
+$p_1=\NumExFiveEntropicPOne$ (minimisation numérique : $\NumExFiveEntropicNumeric$), et
+l'instrument $Y$ reçoit le prix $\NumExFiveEntropicPrice$.

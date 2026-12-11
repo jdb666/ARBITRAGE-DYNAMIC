@@ -1,0 +1,118 @@
+\section{Vérifications numériques}
+\label{sec:experiences}
+
+Les vérifications ont deux objets : recalculer tous les nombres des exemples, et contrôler
+les deux équivalences principales (\cref{thm:principal,thm:rnd-dynamique}) et la
+\cref{prop:rnd-statique} sur des modèles aléatoires, par une méthode qui ne dépend pas du
+critère.
+
+\subsection{Exemples}
+
+Les nombres des \cref{ex:alpha-demi,ex:papillon,ex:calendar,ex:strategie,ex:trois-valeurs,%
+ex:piege,ex:marginales,ex:R2} sont calculés en arithmétique exacte, et les identités
+annoncées sont vérifiées par des assertions : coût nul des portefeuilles, valeur
+$\gamma^2$ du portefeuille de l'\cref{ex:piege}, paramètres du mélange, égalité des
+marginales dans l'\cref{ex:marginales}. Pour chaque modèle des \cref{tab:strategie,%
+tab:piege,tab:marginales}, le verdict du \cref{alg:global} coïncide avec celui du
+\cref{alg:arbitrage}.
+
+\emph{Conclusion.} Les exemples sont exacts, et les deux méthodes de test donnent le même
+verdict sur chacun d'eux.
+
+\subsection{Test local et recherche directe sur des modèles aléatoires}
+
+\emph{Objet.} Comparer le verdict du test de mélange (\cref{alg:global}) et celui de la
+recherche directe (\cref{alg:arbitrage}) sur des modèles quelconques.
+
+\emph{Protocole.} Pour $N=2$ et $N=3$, on tire des modèles barycentriques et des modèles
+perturbés (\cref{alg:aleatoire}), en nombres égaux. On applique les deux algorithmes, dans la
+version « chemins » (titres $\ind_\omega$) et dans la version « RND » (digitales
+$D_{T,x}$). Pour les modèles barycentriques, on vérifie aussi que la cotation de chaque état
+est exactement le mélange de ses successeurs (écart maximal sur les masses des chemins).
+
+\begin{table}[ht]
+\centering
+\caption{Comparaison du critère de mélange et de la recherche directe d'arbitrage sur des
+modèles aléatoires (\cref{alg:aleatoire}, moitié barycentriques, moitié perturbés). « Critère »
+: nombre de modèles où le \cref{alg:global} conclut « critère satisfait ». « Arbitrage » :
+nombre de modèles où le \cref{alg:arbitrage} trouve $g^\star>\tau$. « Accord » : nombre de
+modèles où les deux verdicts sont cohérents (critère satisfait si et seulement si aucun
+arbitrage). $\eta^\star_{\min}$ : plus petite marge parmi les modèles où le critère est
+satisfait. $g^\star_{\min}$ : plus petite valeur $g^\star$ parmi les modèles avec arbitrage.
+« Écart » : écart maximal entre une cotation barycentrique et le mélange de ses successeurs.}
+\label{tab:aleatoire}
+\begin{tabular}{@{}llcccccc@{}}
+\toprule
+Version & $N$ & modèles & critère & arbitrage & accord & $\eta^\star_{\min}$ &
+$g^\star_{\min}$ \\
+\midrule
+chemins & 2 & $\NumRandTwoTotal$ & $\NumRandTwoCrit$ & $\NumRandTwoArb$ &
+  $\NumRandTwoAgree$ & $\NumRandTwoMinMargin$ & $\NumRandTwoMinValue$ \\
+chemins & 3 & $\NumRandThreeTotal$ & $\NumRandThreeCrit$ & $\NumRandThreeArb$ &
+  $\NumRandThreeAgree$ & $\NumRandThreeMinMargin$ & $\NumRandThreeMinValue$ \\
+RND & 2 & $\NumVanTwoTotal$ & $\NumVanTwoCrit$ & $\NumVanTwoArb$ & $\NumVanTwoAgree$ &
+  --- & --- \\
+RND & 3 & $\NumVanThreeTotal$ & $\NumVanThreeCrit$ & $\NumVanThreeArb$ & $\NumVanThreeAgree$ &
+  --- & --- \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+{\small Écart barycentrique maximal : $\NumRandTwoRes$ ($N=2$), $\NumRandThreeRes$ ($N=3$).}
+\end{table}
+
+\emph{Résultats.} Le \cref{tab:aleatoire} montre un accord sur tous les modèles, dans les
+deux versions. Les marges sont loin du seuil $\tau=\NumTol$ : la plus petite marge
+$\eta^\star$ d'un modèle sans arbitrage est de l'ordre de $10^{-2}$, et la plus petite valeur
+$g^\star$ d'un modèle avec arbitrage est supérieure à $1$. Le verdict ne dépend donc pas du
+choix de $\tau$.
+
+\emph{Conclusion.} Sur ces modèles, le critère local et la recherche directe sont
+équivalents, conformément aux \cref{thm:principal,thm:rnd-dynamique}. Les modèles perturbés ne
+sont pas tous des modèles avec arbitrage : une cotation tirée au hasard peut tomber dans
+l'intérieur relatif~\eqref{eq:interieur-relatif}.
+
+\subsection{Conditions statiques sur les RND}
+
+\emph{Objet.} Vérifier que le test du potentiel (\cref{alg:rnd}) décide exactement
+l'existence d'une cotation de $\Me$ de marginales données.
+
+\emph{Protocole.} Pour $N=3$ et $N=4$, on tire des cotations markoviennes dont les paramètres
+$\alpha$ ne dépendent que de la date et du niveau, tirés dans $\mathcal U[0{,}05;0{,}45]$. Pour
+un tirage sur deux, on perturbe la marginale d'une date $T\ge2$ en lui ajoutant un vecteur
+aléatoire orthogonal aux fonctions $1$ et $x$ ; l'amplitude est choisie pour garder les
+masses positives. La masse et la moyenne sont donc conservées, mais l'encadrement
+\eqref{eq:potentiel-encadrement} peut échouer. On compare le verdict du \cref{alg:rnd} et
+celui du programme linéaire direct sur les masses des chemins.
+
+\begin{table}[ht]
+\centering
+\caption{Test statique sur les RND. « Réalisables » : nombre de familles de marginales pour
+lesquelles le programme linéaire direct trouve une probabilité de $\Me$ (plus petite masse
+de chemin $>\tau$). « Accord » : nombre de familles où le test du potentiel donne le même
+verdict.}
+\label{tab:statique}
+\begin{tabular}{@{}cccc@{}}
+\toprule
+$N$ & familles & réalisables & accord \\
+\midrule
+3 & $\NumStaticThreeTotal$ & $\NumStaticThreeFeasible$ & $\NumStaticThreeAgree$ \\
+4 & $\NumStaticFourTotal$ & $\NumStaticFourFeasible$ & $\NumStaticFourAgree$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\emph{Conclusion.} Le \cref{tab:statique} montre que le test du potentiel et le programme
+linéaire donnent le même verdict sur toutes les familles, conformément à la
+\cref{prop:rnd-statique}.
+
+\subsection{Construction robuste}
+
+Sur $\NumRobustTrials$ couples $(\nu,R^*)$ tirés au hasard dans $\Me(u)$ pour $N=3$, le
+\cref{alg:robuste} avec $\kappa=\tfrac12$ donne une cotation $R_2$ dont la plus petite masse
+de chemin vaut au moins $\NumRobustMinMass$ et dont l'écart maximal à la propriété de
+martingale, $\max_z|\rho_{R_2}(z{+})-\rho_{R_2}(z{-})|/\rho_{R_2}(z)$ sur les nœuds
+internes $z$, vaut $\NumRobustMartErr$, soit l'erreur
+d'arrondi.
+
+\emph{Conclusion.} La construction de la preuve du \cref{thm:robuste} produit des cotations
+admissibles dans tous les tirages.

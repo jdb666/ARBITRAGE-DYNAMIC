@@ -1,0 +1,298 @@
+\section{Preuves}
+\label{app:preuves}
+
+\subsection{Preuve du \texorpdfstring{\cref{lem:alpha}}{lemme de paramétrisation}}
+
+(a) Soit $P\in\Me(v)$ et $w\in\Vi(v)$. Tout chemin de $\Om(w)$ a une masse positive, donc
+$\rho_P(w)>0$, $\rho_P(w{\pm})>0$ et $\rho_P(w0)>0$. La relation
+$\rho_P(w)=\rho_P(w{+})+\rho_P(w0)+\rho_P(w{-})$ et l'égalité
+$\rho_P(w{+})=\rho_P(w{-})$ donnent $2\alpha_P(w)=1-\rho_P(w0)/\rho_P(w)$, d'où
+$0<\alpha_P(w)<\tfrac12$. Pour $\omega\in\Om(v)$, on a $\rho_P(v)=1$ et
+\[
+P(\omega)=\rho_P(\omega_{0:N})=\rho_P(v)\prod_{k=|v|}^{N-1}
+\frac{\rho_P(\omega_{0:k+1})}{\rho_P(\omega_{0:k})} .
+\]
+Le rapport $\rho_P(we)/\rho_P(w)$ vaut $\alpha_P(w)$ si $e=\pm1$ et $1-2\alpha_P(w)$ si $e=0$,
+ce qui donne~\eqref{eq:produit}.
+
+(b) Soit $\alpha:\Vi(v)\to\left]0,\tfrac12\right[$ et $P$ défini par~\eqref{eq:produit}. Les
+facteurs sont strictement positifs, donc $P(\omega)>0$. En sommant le produit sur les
+prolongements d'un nœud $w\succeq v$, et en utilisant $\alpha+(1-2\alpha)+\alpha=1$ à chaque
+niveau à partir du dernier, on obtient
+$\rho_P(w)=\prod_{k=|v|}^{|w|-1}p(w_{0:k},w_{k+1}-w_k)$ ; en particulier $\rho_P(v)=1$. Alors
+$\rho_P(w{+})=\alpha(w)\rho_P(w)=\rho_P(w{-})$ : $P\in\Me(v)$ et $\alpha_P=\alpha$.
+
+Par~(a), $P$ est déterminée par $\alpha_P$ ; par~(b), toute fonction $\alpha$ est atteinte.
+L'application $P\mapsto\alpha_P$ est donc une bijection. Enfin
+$|\Vi(v)|=\sum_{j=0}^{N-|v|-1}3^j=(3^{N-|v|}-1)/2$. \hfill$\square$
+
+\subsection{Preuve du \texorpdfstring{\cref{lem:stiemke}}{lemme de Stiemke et Gordan}}
+
+(a) Supposons qu'il existe $q\in L^\perp$ avec $q_i>0$ pour tout $i$, et soit
+$x\in L\cap\R^n_+$. Alors $0=\langle q,x\rangle=\sum_iq_ix_i$ avec des termes positifs ou
+nuls, donc $x=0$. Réciproquement, supposons $L\cap\R^n_+=\{0\}$. Le simplexe
+$\Delta=\{x\in\R^n_+:\sum_ix_i=1\}$ est convexe et compact, $L$ est convexe et fermé, et
+$L\cap\Delta=\emptyset$. Le théorème de séparation stricte fournit $q\in\R^n$ et des réels
+$c_1<c_2$ tels que $\langle q,\ell\rangle\le c_1$ pour $\ell\in L$ et $\langle q,x\rangle\ge
+c_2$ pour $x\in\Delta$. Comme $L$ est un sous-espace, $\langle q,\ell\rangle$ est borné
+supérieurement sur $L$ seulement s'il est nul ; donc $q\in L^\perp$ et $c_1\ge0$. Alors
+$q_i=\langle q,e_i\rangle\ge c_2>c_1\ge0$ pour tout vecteur de base $e_i\in\Delta$.
+
+(b) Si $q\in L^\perp$, $q\ge0$, $q\neq0$ et $x\in L$ avec $x_i>0$ pour tout $i$, alors
+$\langle q,x\rangle>0$, ce qui contredit $q\in L^\perp$. Réciproquement, si $L$ ne rencontre
+pas le cône ouvert $\left]0,\infty\right[^n$, ces deux convexes disjoints, dont l'un est
+ouvert, sont séparés par un hyperplan : il existe $q\neq0$ avec
+$\langle q,\ell\rangle\le\langle q,x\rangle$ pour $\ell\in L$ et $x>0$. Comme ci-dessus,
+$q\in L^\perp$, puis $\langle q,x\rangle\ge0$ pour tout $x>0$, donc $q\ge0$. \hfill$\square$
+
+\subsection{Preuve de la \texorpdfstring{\cref{prop:statique}}{proposition d'AOA statique}}
+
+Supposons $\Pt_0\in\Me(r)$. Pour tout couple $(H,\varphi)$, la propriété de martingale donne
+$\E_{\Pt_0}[\varphi_k(S_{0:k})(S_{k+1}-S_k)]=0$ pour tout $k$, donc
+\[
+\E_{\Pt_0}[G_{H,\varphi}]=\E_{\Pt_0}[H]-\pi_0(H)=0 .
+\] Si $G_{H,\varphi}\ge0$, alors $\Pt_0(\omega)G_{H,\varphi}(\omega)=0$
+pour tout $\omega$, et $G_{H,\varphi}=0$ car $\Pt_0>0$. Il n'y a pas d'arbitrage.
+
+Réciproquement, supposons qu'il n'y ait pas d'arbitrage. Si $\Pt_0(\omega)=0$ pour un chemin
+$\omega$, le couple $(\ind_\omega,0)$ a le gain $\ind_\omega$, positif ou nul et non nul :
+c'est un arbitrage. Donc $\Pt_0(\omega)>0$ pour tout $\omega$. Si
+$\delta=\rho_{\Pt_0}(w{+})-\rho_{\Pt_0}(w{-})\neq0$ pour un nœud $w\in V_k$, $k<N$, posons
+$\sigma=\operatorname{sign}(\delta)$,
+\[
+H=-\sigma\,\ind\{S_{0:k}=w\}(S_{k+1}-S_k),\qquad
+\varphi_j(S_{0:j})=\sigma\,\ind\{j=k,\ S_{0:k}=w\}.
+\]
+Alors $\pi_0(H)=-\sigma\delta=-|\delta|$ et $G_{H,\varphi}=|\delta|>0$ sur tout $\Om$ : c'est
+un arbitrage. Donc $\Pt_0\in\Me(r)$. \hfill$\square$
+
+\subsection{Preuve du \texorpdfstring{\cref{thm:principal}}{théorème principal}}
+
+\emph{Somme des poids.} Sous~(iv), on somme~\eqref{eq:melange-local} sur $\omega\in\Om$ :
+chaque cotation est une probabilité, donc $\sum_{h'}w_h(h')=1$.
+
+\emph{(ii)$\Leftrightarrow$(iv).} L'ensemble $\Omh$ est fini. Soit $Q$ une probabilité sur
+$\Omh$ qui charge chaque issue. Pour une variable $X=x(h_{t+1})$ mesurable par rapport à
+$\Gc_{t+1}$, l'espérance conditionnelle vaut, sur l'événement $\{h_t=h\}$,
+\begin{equation}\label{eq:esp-cond-arbre}
+\E_Q[X\mid\Gc_t]=\sum_{h'\in\succs(h)}Q\bigl(h_{t+1}=h'\mid h_t=h\bigr)\,x(h').
+\end{equation}
+Appliquée à $X=\Pt_{t+1}(\omega)$ pour tout $\omega$, la condition~(ii) en l'état $h$ est
+donc~\eqref{eq:melange-local} avec $w_h(h')=Q(h_{t+1}=h'\mid h_t=h)>0$. Réciproquement,
+sous~(iv), la formule~\eqref{eq:Q-produit} définit des nombres strictement positifs. Leur
+somme vaut $1$ : on somme d'abord sur les issues qui prolongent un état de la date $N-1$, et
+l'on utilise $\sum_{h'}w_h(h')=1$ à chaque date en remontant. Le même calcul montre que
+$Q(h_{t+1}=h'\mid h_t=h)=w_h(h')$, et~\eqref{eq:esp-cond-arbre} donne~(ii).
+
+\emph{(ii)$\Leftrightarrow$(iii).} Si~(iii) a lieu, la propriété de la tour donne
+$\Pt_t(\omega)=Q(S=\omega\mid\Gc_t)=\E_Q[Q(S=\omega\mid\Gc_{t+1})\mid\Gc_t]
+=\E_Q[\Pt_{t+1}(\omega)\mid\Gc_t]$. Si~(ii) a lieu, on raisonne par récurrence descendante.
+À la date $N$, $S$ est mesurable par rapport à $\Gc_N$, donc
+$\Pt_N(A)=\ind_A(S)=Q(S\in A\mid\Gc_N)$. Si $\Pt_{t+1}(A)=Q(S\in A\mid\Gc_{t+1})$, alors
+(ii), sommé sur $\omega\in A$, donne
+$\Pt_t(A)=\E_Q[\Pt_{t+1}(A)\mid\Gc_t]=Q(S\in A\mid\Gc_t)$.
+
+\emph{(ii)$\Rightarrow$(i).} Soit $\theta$ une stratégie. Comme $\theta_t(h_t)$ est
+mesurable par rapport à $\Gc_t$,
+\[
+\E_Q[G_\theta]=\sum_{t=0}^{N-1}\E_Q\Bigl[\sum_\omega\theta_t(h_t)(\omega)\,
+\E_Q\bigl[\Pt_{t+1}(\omega)-\Pt_t(\omega)\mid\Gc_t\bigr]\Bigr]=0 .
+\]
+Si $G_\theta\ge0$, alors $\sum_{\omh}Q(\omh)G_\theta(\omh)=0$ avec $Q>0$, donc $G_\theta=0$.
+
+\emph{(i)$\Rightarrow$(ii).} L'ensemble $L=\{G_\theta\}$ des gains est un sous-espace de
+$\R^{\Omh}$, car $G_\theta$ est linéaire en $\theta$. La condition~(i) s'écrit
+$L\cap\R^{\Omh}_+=\{0\}$. Le \cref{lem:stiemke}~(a) fournit $q\in L^\perp$ avec $q>0$ ; on pose
+$Q=q/\sum_{\omh}q(\omh)$. Pour $t<N$, $h\in\Hc_t$ et $\omega\in\Om$, la stratégie qui détient
+une unité de $\ind_\omega$ entre $t$ et $t+1$ dans l'état $h$, et rien ailleurs, a le gain
+$\ind\{h_t=h\}(\Pt_{t+1}(\omega)-\Pt_t(h)(\omega))$. Son espérance sous $Q$ est nulle pour tout
+$h\in\Hc_t$, ce qui est~(ii). \hfill$\square$
+
+\subsection{Preuve du \texorpdfstring{\cref{cor:deterministe}}{corollaire sur les règles déterministes}}
+
+Notons $\nu=\Pt_t(h)(\,\cdot\mid S_{0:t+1}=ve)$ et $R=\Pt_{t+1}(h')$. Ce sont deux
+probabilités distinctes sur $\Om(ve)$ ; il existe donc $\omega\in\Om(ve)$ tel que
+$R(\omega)>\nu(\omega)=:\kappa$. Dans l'état $h$, l'agent achète une unité de $\ind_\omega$ et
+vend $\kappa$ unités de la digitale $D_{ve}=\sum_{\omega'\in\Om(ve)}\ind_{\omega'}$ ; il
+revend en $t+1$. Le coût en $t$ est
+$\Pt_t(h)(\omega)-\kappa\,\rho_{\Pt_t(h)}(ve)=0$. En $t+1$, sur la branche $ve$, l'état est
+$h'$ car $\succs_e(h)=\{h'\}$, et le portefeuille vaut $R(\omega)-\kappa>0$. Sur une autre
+branche $ve'$, la cotation est portée par $\Om(ve')$, disjoint de $\Om(ve)$, et le
+portefeuille vaut $0$. Le gain est positif ou nul partout et strictement positif sur les
+issues qui passent par $h'$. \hfill$\square$
+
+\subsection{Preuve du \texorpdfstring{\cref{cor:barycentre}}{corollaire sur la moyenne au premier nœud}}
+
+Par~\eqref{eq:melange-conditionnel}, $\Pt_t(h)(\,\cdot\mid S_{0:t+1}=ve)$ est le mélange des
+$\Pt_{t+1}(h')\in\Me(ve)$ avec les poids $w_h(h')/W_h(e)$. La
+formule~\eqref{eq:alpha-melange}, étendue à un nombre fini de composantes, s'applique au nœud
+$ve$, qui est la racine des sous-arbres et où toutes les masses valent $1$ ; elle donne une
+moyenne non pondérée par les masses, c'est-à-dire~\eqref{eq:barycentre}. La condition
+$t<N-1$ garantit que $ve$ est un nœud interne. \hfill$\square$
+
+\subsection{Preuve du \texorpdfstring{\cref{thm:robuste}}{théorème robuste} et de la \texorpdfstring{\cref{prop:non-identifiable}}{proposition de non-identifiabilité}}
+
+Soit $(\omega^*,R^*_{1:N-1})$ un scénario. Construisons un modèle de recalibration fini dont
+les étiquettes sont les cotations, qui contient ce scénario et qui satisfait~(iv). On note
+$h^*_t=(\omega^*_{0:t},R^*_{1:t})$ et $e^*_t=\omega^*_{t+1}-\omega^*_t$.
+
+On pose $\Hc_0=\{(s_0)\}$ avec la cotation $\Pt_0$. Pour $t=0,\dots,N-2$ et chaque état
+$h=(v,\cdot)\in\Hc_t$ de cotation $P=\Pt_t(h)\in\Me(v)$, on note
+$\nu_e=P(\,\cdot\mid S_{0:t+1}=ve)\in\Me(ve)$ et $W(e)=\rho_P(ve)>0$ pour $e\in\Ec$, et l'on
+définit les successeurs de $h$ :
+\begin{itemize}
+\item si $h=h^*_t$, $e=e^*_t$ et $R^*_{t+1}\neq\nu_e$ : deux successeurs, de cotations
+  $R^*_{t+1}$ et $R_2=(\nu_e-\varepsilon R^*_{t+1})/(1-\varepsilon)$ avec
+  $\varepsilon=\tfrac12\min_{\omega}\nu_e(\omega)/R^*_{t+1}(\omega)$, et de poids
+  $\varepsilon W(e)$ et $(1-\varepsilon)W(e)$ ;
+\item sinon : un seul successeur, de cotation $\nu_e$ et de poids $W(e)$ (si $h=h^*_t$,
+  $e=e^*_t$ et $R^*_{t+1}=\nu_e$, ce successeur porte la cotation $R^*_{t+1}$).
+\end{itemize}
+À la date $N-1$, les successeurs d'un état $h$ sont les trois issues, de poids
+$\Pt_{N-1}(h)(ve)$.
+
+Vérifions les propriétés. Le minimum des rapports $\nu_e/R^*_{t+1}$ est au plus $1$, car
+deux probabilités sur le même ensemble fini ne peuvent pas vérifier $\nu_e>R^*_{t+1}$ en tout
+point ; donc $0<\varepsilon\le\tfrac12$. La mesure $R_2$ a une masse totale $1$, satisfait les
+contraintes linéaires de martingale comme $\nu_e$ et $R^*_{t+1}$, et vérifie
+$R_2(\omega)\ge(\nu_e(\omega)-\tfrac12\nu_e(\omega))/(1-\varepsilon)>0$ ; donc
+$R_2\in\Me(ve)$. On a $R_2\neq R^*_{t+1}$, sinon $\nu_e=R^*_{t+1}$ ; l'hypothèse~(H2) est
+satisfaite, et~(H1) l'est par construction. En chaque état, la somme pondérée des cotations
+successeurs vaut $\sum_eW(e)\nu_e=P$, avec des poids strictement positifs : la
+condition~(iv) a lieu. Enfin, le scénario $(\omega^*,R^*_{1:N-1})$ est une issue du modèle,
+car le successeur de cotation $R^*_{t+1}$ est créé le long de ce scénario à chaque date.
+
+\emph{\Cref{thm:robuste}.} Soit $\theta$ une stratégie robuste de gain positif ou nul dans
+tous les scénarios et strictement positif dans le scénario $(\omega^*,R^*_{1:N-1})$.
+Restreinte aux états du modèle construit, $\theta$ est une stratégie de ce modèle, avec le
+même gain sur ses issues. C'est un arbitrage dynamique du modèle, ce que le
+\cref{thm:principal} exclut.
+
+\emph{\Cref{prop:non-identifiable}.} On applique la construction au scénario
+$(s,\Pt_{1:N-1})$. \hfill$\square$
+
+\subsection{Preuve de la \texorpdfstring{\cref{prop:rnd-statique}}{proposition sur les RND}}
+
+\begin{lemme}\label{lem:laplacien}
+Soit $f:\Z\to\R$ à support dans $[a,b]$, avec $\sum_yf(y)=0$ et $\sum_yy\,f(y)=0$. La
+fonction $m(x)=\tfrac12\sum_yf(y)\,|y-x|$ est à support dans $[a+1,b-1]$, vérifie $\Delta m=f$,
+et c'est la seule fonction à support fini qui vérifie $\Delta m=f$.
+\end{lemme}
+
+\begin{proof}
+Pour des entiers $x,y$, on a $|y-x+1|-2|y-x|+|y-x-1|=2\,\ind\{x=y\}$ ; donc
+$\Delta m(x)=\tfrac12\sum_yf(y)\,2\,\ind\{x=y\}=f(x)$. Pour $x\ge b$,
+$m(x)=\tfrac12\sum_yf(y)(x-y)=\tfrac12(x\sum_yf(y)-\sum_yyf(y))=0$ ; de même pour $x\le a$.
+Si $g$ est à support fini et $\Delta g=0$, les accroissements $g(x+1)-g(x)$ sont constants,
+donc $g$ est affine ; elle est nulle loin de l'origine, donc nulle.
+\end{proof}
+
+\emph{Condition nécessaire.} Soit $P\in\Me(v)$ de marginales $q$. Le cours $S_T$ reste dans
+$[s_t-(T-t),s_t+(T-t)]$, et chaque niveau de cet intervalle est atteint par un chemin de
+masse positive ; c'est~(a). La propriété de martingale donne~(b). Pour $T<N$, posons
+$m(T,x)=P(S_T=x,\ S_{T+1}=x+1)$ ; par la propriété de martingale, c'est aussi
+$P(S_T=x,\ S_{T+1}=x-1)$, et~\eqref{eq:m-noeuds} a lieu. Le bilan des masses au niveau $y$
+entre $T$ et $T+1$ s'écrit
+\[
+q(T+1,y)=\bigl(q(T,y)-2m(T,y)\bigr)+m(T,y-1)+m(T,y+1),
+\]
+soit $q(T+1,\cdot)-q(T,\cdot)=\Delta m(T,\cdot)$. La fonction $m(T,\cdot)$ est à support fini ;
+d'après le \cref{lem:laplacien} appliqué à $f=q(T+1,\cdot)-q(T,\cdot)$, qui vérifie ses
+hypothèses par~(a) et~(b),
+$m(T,x)=\tfrac12\sum_yf(y)|y-x|=\tfrac12(U(T+1,x)-U(T,x))$. Pour $|x-s_t|\le T-t$, la
+formule~\eqref{eq:m-noeuds} écrit $m(T,x)$ comme une somme de termes $\rho(w)\alpha(w)$ avec
+$0<\alpha(w)<\tfrac12$ et $\sum_w\rho(w)=q(T,x)>0$ ; donc $0<m(T,x)<q(T,x)/2$, ce qui
+est~\eqref{eq:potentiel-encadrement}. La même formule donne
+$m(T,x)/q(T,x)=\E_P[\alpha_P(S_{0:T})\mid S_T=x]$.
+
+\emph{Condition suffisante.} Supposons~(a), (b) et~(c). Pour $T<N$, posons
+$m(T,x)=\tfrac12(U(T+1,x)-U(T,x))$. Le \cref{lem:laplacien} donne
+$\Delta m(T,\cdot)=q(T+1,\cdot)-q(T,\cdot)$ et un support contenu dans
+$[s_t-(T-t),s_t+(T-t)]$, où~(c) donne $0<m(T,x)<q(T,x)/2$. On définit
+$\alpha(w)=m(T,w_T)/q(T,w_T)\in\left]0,\tfrac12\right[$ pour $w\in V_T$, $w\succeq v$, et $P$
+par~\eqref{eq:produit} ; d'après le \cref{lem:alpha}, $P\in\Me(v)$. Montrons par récurrence
+que $P(S_T=\cdot)=q(T,\cdot)$. C'est vrai pour $T=t$. Si c'est vrai pour $T$, alors
+$P(S_T=x,\ S_{T+1}=x+1)=\sum_{w_T=x}\rho_P(w)\,m(T,x)/q(T,x)=m(T,x)$, et le bilan des masses
+donne $P(S_{T+1}=\cdot)=q(T,\cdot)+\Delta m(T,\cdot)=q(T+1,\cdot)$.
+
+\emph{Expression par les calls.} Les relations~\eqref{eq:breeden} et~\eqref{eq:potentiel-call}
+donnent la seconde expression de~\eqref{eq:dupire-discret}. \hfill$\square$
+
+\subsection{Preuve du \texorpdfstring{\cref{thm:rnd-dynamique}}{théorème sur les RND}}
+
+On reprend la preuve du \cref{thm:principal} en remplaçant le vecteur $\Pt_t(h)\in\R^{\Om}$
+par le vecteur des prix des digitales $(q_t(h)(T,x))_{T>t,\,x}$. Pour $T=t+1$, le prix en
+$t+1$ de $D_{t+1,x}$ est $\ind\{S_{t+1}=x\}$. Le lemme de Stiemke donne l'équivalence
+entre~(i) et l'existence d'une $Q>0$ sous laquelle chaque prix $q_t(T,x)$, $t\le T$, est une
+martingale ; la formule~\eqref{eq:esp-cond-arbre} donne l'équivalence avec~(iii), et la somme
+des poids vaut $1$ en sommant sur $x$ pour $T=t+1$. Pour~(ii), on fixe $T$ et l'on raisonne
+par récurrence descendante à partir de $q_T(T,x)=\ind\{S_T=x\}=Q(S_T=x\mid\Gc_T)$.
+\hfill$\square$
+
+\subsection{Preuve de la \texorpdfstring{\cref{prop:hjm}}{proposition sur la dérive}}
+
+(a) D'après~\eqref{eq:mvm}, $\rho_t(z)=Q(S_{0:k}=z\mid\Gc_t)$, qui est une $Q$-martingale
+égale à $\ind\{S_{0:k}=z\}$ en $t=k$.
+
+(b) Notons $B=\{S_{0:k}=z\}\in\Gc_k$. D'après~\eqref{eq:mvm} à la date $k$, sur $B$,
+$Q(S_{k+1}=z_k+1\mid\Gc_k)=\Pt_k(S_{k+1}=z_k+1)=\alpha_k(z)$. Sur
+$\{S_{0:t}=z_{0:t}\}$, on a $Q(B\mid\Gc_t)=\rho_t(z)>0$ et
+\[
+\alpha_t(z)=\frac{\rho_t(z{+})}{\rho_t(z)}
+=\frac{\E_Q\bigl[\ind_B\,Q(S_{k+1}=z_k+1\mid\Gc_k)\mid\Gc_t\bigr]}{Q(B\mid\Gc_t)}
+=\frac{\E_Q[\ind_B\,\alpha_k(z)\mid\Gc_t]}{Q(B\mid\Gc_t)},
+\]
+ce qui est~\eqref{eq:forward}. La propriété de la tour sous $Q^z$ donne la propriété de
+martingale.
+
+(c) Soit $t<k$ et $B'=\{S_{0:t+1}=z_{0:t+1}\}$. D'après~(a), appliqué à $z$ et à $z{+}$,
+$\rho_t(z)=\E_Q[\rho_{t+1}(z)\mid\Gc_t]$ et $\rho_t(z{+})=\E_Q[\rho_{t+1}(z{+})\mid\Gc_t]$. Les
+variables $\rho_{t+1}(z)$ et $\rho_{t+1}(z{+})$ sont nulles hors de $B'$, et
+$\rho_{t+1}(z{+})=\alpha_{t+1}(z)\,\rho_{t+1}(z)$ sur $B'$. En divisant par
+$Q(B'\mid\Gc_t)>0$, on obtient
+\[
+\alpha_t(z)=\frac{\E_{B'}[\alpha_{t+1}(z)\rho_{t+1}(z)]}{\E_{B'}[\rho_{t+1}(z)]}
+=\E_{B'}[\alpha_{t+1}(z)]+\frac{\Cov_{B'}(\alpha_{t+1}(z),\rho_{t+1}(z))}{\E_{B'}[\rho_{t+1}(z)]},
+\]
+ce qui est~\eqref{eq:derive}. \hfill$\square$
+
+\subsection{Preuve de la \texorpdfstring{\cref{prop:loc-esperance}}{proposition sur les paramètres locaux}}
+
+D'après la \cref{prop:rnd-statique} appliquée à $\Pt_t$, puis~\eqref{eq:rnd-mvm} pour les
+maturités $T$ et $T+1$,
+\[
+m_t(T,x)=\tfrac12\bigl(U_t(T+1,x)-U_t(T,x)\bigr)
+=\tfrac12\,\E_Q\bigl[\,|S_{T+1}-x|-|S_T-x|\ \big|\ \Gc_t\bigr].
+\]
+Calculons l'espérance conditionnelle sachant $\Gc_T$. Sur $\{S_T\neq x\}$, un pas d'au plus un
+tick ne fait pas changer $S$ de côté par rapport à $x$, donc
+$|S_{T+1}-x|-|S_T-x|=\operatorname{sign}(S_T-x)(S_{T+1}-S_T)$, d'espérance conditionnelle nulle
+car $Q(S_{T+1}\in\cdot\mid\Gc_T)=\Pt_T(S_{T+1}\in\cdot)$ et $\Pt_T$ est une probabilité
+martingale. Sur $\{S_T=x\}$, $|S_{T+1}-x|=\ind\{S_{T+1}\neq x\}$, d'espérance conditionnelle
+$\Pt_T(S_{T+1}\neq S_T)=2\alpha_{\Pt_T}(S_{0:T})$. Donc
+$m_t(T,x)=\E_Q[\ind\{S_T=x\}\,\alpha_{\Pt_T}(S_{0:T})\mid\Gc_t]$. Comme
+$q_t(T,x)=Q(S_T=x\mid\Gc_t)$, le quotient donne~\eqref{eq:loc-esperance}. \hfill$\square$
+
+\subsection{Preuve de la \texorpdfstring{\cref{prop:entropie}}{proposition sur la sélection entropique}}
+
+L'ensemble $\mathcal K$ des probabilités qui vérifient~\eqref{eq:martingale-ad} est un
+polyèdre convexe compact, non vide par hypothèse. La fonction
+$Q\mapsto\KL(Q\,\|\,Q_{\mathrm{ref}})$ est continue et strictement convexe sur le simplexe, car
+$Q_{\mathrm{ref}}>0$ ; elle atteint donc son minimum sur $\mathcal K$ en un point unique
+$Q^\star$.
+
+Supposons qu'il existe $\bar Q\in\mathcal K$ avec $\bar Q>0$, et que $Q^\star(\omh_0)=0$ pour
+une issue $\omh_0$. Pour $\varepsilon\in\left]0,1\right[$, la probabilité
+$Q_\varepsilon=(1-\varepsilon)Q^\star+\varepsilon\bar Q$ appartient à $\mathcal K$. La
+fonction $\phi(\varepsilon)=\KL(Q_\varepsilon\,\|\,Q_{\mathrm{ref}})$ a pour dérivée
+\[
+\phi'(\varepsilon)=\sum_{\omh}\bigl(\bar Q(\omh)-Q^\star(\omh)\bigr)
+\Bigl(\log\frac{Q_\varepsilon(\omh)}{Q_{\mathrm{ref}}(\omh)}+1\Bigr).
+\]
+Les termes des issues où $Q^\star>0$ restent bornés quand $\varepsilon\to0$. Le terme de
+l'issue $\omh_0$ vaut
+\[
+\bar Q(\omh_0)\Bigl(\log\frac{\varepsilon\,\bar Q(\omh_0)}{Q_{\mathrm{ref}}(\omh_0)}+1\Bigr)
+\]
+et tend vers $-\infty$. Donc $\phi'(\varepsilon)<0$ pour $\varepsilon$ petit, et
+$\phi(\varepsilon)<\phi(0)$, ce qui contredit la minimalité de $Q^\star$. \hfill$\square$

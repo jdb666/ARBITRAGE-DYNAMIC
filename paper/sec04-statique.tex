@@ -1,0 +1,126 @@
+\section{Absence d'arbitrage statique à une date}
+\label{sec:statique}
+
+Cette section traite une seule date de cotation. Elle établit la condition
+$\Pt_0\in\Me(r)$, qui sera supposée à chaque date dans la suite, et précise la différence
+entre cette condition et l'ordre convexe des marginales.
+
+\subsection{Payoffs, prix et stratégies statiques}
+
+Un \emph{payoff} est une fonction $H:\Om\to\R$ ; le montant $H(S)$ est payé à la date $N$.
+Pour $\omega\in\Om$, le payoff $\ind_\omega$ (qui vaut $1$ sur le chemin $\omega$ et $0$
+ailleurs) est le \emph{titre d'Arrow--Debreu} du chemin $\omega$. Tout payoff s'écrit
+$H=\sum_{\omega\in\Om}H(\omega)\,\ind_\omega$. Le taux d'intérêt est nul : un montant reçu en
+$N$ vaut le même montant en $0$ s'il est certain.
+
+À la date $0$, le marché cote une probabilité $\Pt_0$ sur $\Om$, et le prix de tout payoff
+est
+\begin{equation}\label{eq:prix0}
+\pi_0(H)=\E_{\Pt_0}[H]=\sum_{\omega\in\Om}\Pt_0(\omega)\,H(\omega).
+\end{equation}
+En particulier $\Pt_0(\omega)=\pi_0(\ind_\omega)$ : la probabilité cotée d'un chemin est le
+prix de son titre d'Arrow--Debreu.
+
+Un agent peut (i) acheter ou vendre à la date $0$ un payoff $H$ au prix $\pi_0(H)$ et le
+garder jusqu'en $N$, et (ii) échanger le sous-jacent à chaque date au cours observé. Une
+stratégie sur le sous-jacent est une suite $\varphi=(\varphi_k)_{0\le k<N}$ de fonctions
+$\varphi_k:V_k\to\R$ ; l'agent détient $\varphi_k(S_{0:k})$ unités entre $k$ et $k+1$. Les
+achats sont financés par emprunt au taux nul. À partir d'une richesse initiale nulle, la
+richesse finale est
+\begin{equation}\label{eq:gain-statique}
+G_{H,\varphi}=H-\pi_0(H)+\sum_{k=0}^{N-1}\varphi_k(S_{0:k})\,(S_{k+1}-S_k).
+\end{equation}
+
+\begin{definition}[Arbitrage statique]\label{def:arbitrage-statique}
+Un \emph{arbitrage statique} est un couple $(H,\varphi)$ tel que $G_{H,\varphi}(\omega)\ge0$
+pour tout $\omega\in\Om$ et $G_{H,\varphi}(\omega)>0$ pour au moins un $\omega\in\Om$.
+\end{definition}
+
+Tous les chemins de $\Om$ sont possibles. Un gain positif sur un seul chemin suffit donc à
+définir un arbitrage.
+
+\begin{proposition}[AOA statique]\label{prop:statique}
+Soit $\Pt_0$ une probabilité sur $\Om$ et $\pi_0$ défini par~\eqref{eq:prix0}. Il n'existe
+pas d'arbitrage statique si et seulement si $\Pt_0\in\Me(r)$.
+\end{proposition}
+
+La preuve, en \cref{app:preuves}, construit l'arbitrage explicitement dans les deux cas
+d'échec. Si $\Pt_0(\omega)=0$, l'achat de $\ind_\omega$ coûte $0$ et rapporte
+$\ind_\omega\ge0$. Si $\rho_{\Pt_0}(w{+})\neq\rho_{\Pt_0}(w{-})$ pour un nœud $w$, le payoff
+$\ind\{S_{0:k}=w\}(S_{k+1}-S_k)$ a un prix non nul, alors qu'une stratégie sur le sous-jacent
+le reproduit à coût nul.
+
+À une date $t\ge1$, le début $s_{0:t}$ du chemin est connu et seuls les chemins de
+$\Om(s_{0:t})$ restent possibles. Le même argument montre que la cotation $\Pt_t$ est sans
+arbitrage statique si et seulement si $\Pt_t\in\Me(s_{0:t})$.
+
+\subsection{Deux versions du lemme de l'alternative}
+
+Le théorème principal repose sur le lemme suivant, appliqué à l'espace des gains
+atteignables.
+
+\begin{lemme}[Stiemke, Gordan]\label{lem:stiemke}
+Soit $L$ un sous-espace vectoriel de $\R^n$ et $L^\perp$ son orthogonal.
+\begin{enumerate}[label=(\alph*)]
+\item (Stiemke~\citenr{Stiemke1915}) $L\cap\R^n_+=\{0\}$ si et seulement s'il existe
+  $q\in L^\perp$ avec $q_i>0$ pour tout $i$.
+\item (Gordan~\citenr{Gordan1873}) $L\cap\left]0,\infty\right[^n=\emptyset$ si et seulement
+  s'il existe $q\in L^\perp$ avec $q_i\ge0$ pour tout $i$ et $q\neq0$.
+\end{enumerate}
+\end{lemme}
+
+La version~(a) correspond à la définition d'arbitrage adoptée ici : un gain positif ou nul
+partout et non nul quelque part. La version~(b) correspond à une définition plus faible de
+l'arbitrage : un gain strictement positif sur \emph{chaque} chemin. L'absence de ce second
+type d'arbitrage équivaut à l'existence d'une probabilité martingale qui peut ne pas charger
+certains chemins. Cette distinction explique les exemples suivants.
+
+\subsection{Ordre convexe et absence d'arbitrage stricte}
+
+Le théorème de Strassen~\citenr{Strassen1965} affirme que deux lois $\mu,\nu$ sur $\R$, de
+moyennes finies, sont les lois des deux coordonnées d'une martingale à deux dates si et
+seulement si $\int f\,d\mu\le\int f\,d\nu$ pour toute fonction convexe $f$ (ordre convexe,
+noté $\mu\le_{\mathrm{cx}}\nu$). Cette condition garantit l'existence d'une probabilité
+martingale ; elle ne garantit pas que cette probabilité charge chaque chemin de l'arbre. Les
+trois exemples suivants le montrent. Leurs nombres sont calculés par le script de la
+\cref{sec:experiences}.
+
+\begin{exemple}[$N=1$, paramètre $\alpha=\tfrac12$]\label{ex:alpha-demi}
+Pour $N=1$ et $\alpha(r)=\NumExOneAlpha$, la probabilité $\Pt_0$ vaut $\tfrac12$ sur les
+chemins $(s_0,s_0+1)$ et $(s_0,s_0-1)$, et $\NumExOnePrice$ sur le chemin constant. Elle
+appartient à $\Mc(r)$ mais pas à $\Me(r)$. La loi de $S_1$ domine $\delta_{s_0}$ dans l'ordre
+convexe, et le théorème de Strassen est satisfait. Pourtant l'achat de $\ind\{S_1=s_0\}$ coûte
+$\NumExOnePrice$ et rapporte $1$ sur le chemin constant : c'est un arbitrage au sens de la
+\cref{def:arbitrage-statique}. Pour tout $P\in\Mc(r)$ qui donne le prix $0$ à ce payoff, la
+plus petite masse d'un chemin vaut $\NumExOneEta$.
+\end{exemple}
+
+\begin{exemple}[Papillon]\label{ex:papillon}
+Sur la grille des ticks, pour tout entier $x$ et tout entier $K$,
+\begin{equation}\label{eq:papillon}
+(x-K+1)^+-2(x-K)^++(x-K-1)^+=\ind\{x=K\}.
+\end{equation}
+Le payoff $\ind\{S_T=K\}$ est donc un portefeuille de trois calls de maturité $T$ et de
+prix d'exercice $K-1$, $K$, $K+1$ : c'est le \emph{papillon}. Avec la cotation de
+l'\cref{ex:alpha-demi} et $K=s_0$, le papillon coûte $\NumExTwoButterflyPrice$ et rapporte
+$1$ sur le chemin constant.
+\end{exemple}
+
+\begin{exemple}[Marginales égales à deux dates]\label{ex:calendar}
+Soit $N=2$ et supposons que les lois de $S_1$ et de $S_2$ cotées en $0$ soient égales, de
+masses $\tfrac14,\tfrac12,\tfrac14$ en $s_0-1,s_0,s_0+1$. L'ordre convexe est satisfait (avec
+égalité). Considérons la stratégie : acheter le call $(S_2-s_0)^+$, vendre le call
+$(S_1-s_0)^+$, et détenir $-\ind\{S_1>s_0\}$ unités du sous-jacent entre les dates $1$ et
+$2$. Les deux calls ont le même prix $\NumExTwoCallPrice$ car les marginales sont égales ; la
+stratégie coûte $0$. Son payoff est
+\[
+(S_2-s_0)^+-(S_1-s_0)^+-\ind\{S_1>s_0\}(S_2-S_1)=\ind\{S_1=s_0,\ S_2=s_0+1\},
+\]
+comme le montre un calcul sur les $9$ chemins (minimum $\NumExTwoCalendarMin$, maximum
+$\NumExTwoCalendarMax$). C'est un arbitrage. Aucune $P\in\Me(r)$ n'a ces deux marginales ; pour
+les $P\in\Mc(r)$ qui les ont, la plus petite masse d'un chemin vaut $\NumExTwoCalendarEta$.
+\end{exemple}
+
+Ces exemples montrent que, sur l'arbre, l'ordre convexe des marginales correspond à la
+version~(b) du \cref{lem:stiemke} et non à la version~(a). La condition exacte sur les
+marginales, avec des inégalités strictes, est donnée à la \cref{prop:rnd-statique}.

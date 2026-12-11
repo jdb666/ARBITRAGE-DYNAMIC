@@ -1,0 +1,57 @@
+\section*{Table des principaux symboles}
+\addcontentsline{toc}{section}{Table des principaux symboles}
+
+\noindent Les lettres majuscules $S,C,G,\dots$ désignent des variables aléatoires
+(des fonctions sur l'ensemble des issues). Les lettres minuscules $s,c,h,\dots$ désignent
+des valeurs fixées ou observées. Ainsi $S_t$ est le cours aléatoire à la date $t$ et $s_t$
+est le cours observé à la date $t$.
+
+\medskip
+{\small
+\renewcommand{\arraystretch}{1.15}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.27\linewidth}>{\raggedright\arraybackslash}p{0.66\linewidth}@{}}
+\toprule
+Symbole & Signification \\
+\midrule
+\endhead
+$N$ & horizon : nombre de périodes \\
+$t,k$ & dates dans $\{0,\dots,N\}$ ; $t$ est en général une date de cotation \\
+$T$ & maturité d'un payoff qui dépend de $S_T$ ($T\ge t$) \\
+$s_0\in\Z$ & cours initial, en ticks \\
+$\Ec=\{-1,0,+1\}$ & pas possibles du cours sur une période \\
+$\Om$ & ensemble des chemins $\omega=(\omega_0,\dots,\omega_N)$, $\omega_0=s_0$,
+  $\omega_{k+1}-\omega_k\in\Ec$ ; $|\Om|=3^N$ \\
+$V_k$, $V$, $\Vi$ & nœuds de profondeur $k$ (débuts de chemins de longueur $k$), tous les
+  nœuds, nœuds internes ($k<N$) \\
+$r=(s_0)$ & racine de l'arbre \\
+$ve$ ; $v{+},v0,v{-}$ & enfant du nœud $v$ obtenu par le pas $e\in\Ec$ \\
+$\Om(v)$ & chemins qui prolongent le nœud $v$ \\
+$\omega_{0:k}$, $S_{0:k}$ & début de longueur $k$ du chemin $\omega$, du processus $S$ \\
+$S=(S_0,\dots,S_N)$ & processus des cours (variable aléatoire à valeurs dans $\Om$) \\
+$s=(s_0,\dots,s_N)$ & chemin réalisé (valeur observée) \\
+$\rho_P(v)$ & masse du nœud $v$ sous $P$ : $\rho_P(v)=P(\Om(v))$ \\
+$\alpha_P(v)$ & paramètre de hausse de $P$ au nœud $v$ : $\rho_P(v{+})/\rho_P(v)$ \\
+$\Mc(v)$, $\Me(v)$ & probabilités martingales portées par $\Om(v)$ ; celles qui chargent
+  chaque chemin de $\Om(v)$ \\
+$H$, $\pi_t(H)$ & payoff (fonction $\Om\to\R$ payée à la date $N$) ; son prix à la date $t$ \\
+$\Pt_t$ & probabilité de prix cotée à la date $t$ ; $\Pt_t(\omega)=\pi_t(\ind_\omega)$ \\
+$\Omh$, $\omh=(\omega,c)$ & issues d'un modèle de recalibration : chemin et étiquettes \\
+$\Cc$ ; $C_t$ & ensemble fini d'étiquettes ; étiquette de la cotation de la date $t$ \\
+$\Hc_t$, $h$ & états d'information de la date $t$ : valeurs de $(S_{0:t},C_{1:t})$ \\
+$\Gc_t$ & information de la date $t$ : tribu engendrée par $(S_{0:t},C_{1:t})$ \\
+$\succs(h)$, $\succs_e(h)$ & états successeurs de $h$ ; ceux dont le dernier pas vaut $e$ \\
+$\theta$, $G_\theta$ & stratégie dynamique ; son gain final \\
+$Q$ & probabilité sur $\Omh$ sous laquelle tous les prix cotés sont des martingales \\
+$w_h(h')$ & poids local : $Q(\text{état } h' \text{ en } t+1\mid \text{état } h \text{ en } t)$ \\
+$q_t(T,x)$ & densité risque-neutre cotée en $t$ : $\Pt_t(S_T=x)$ \\
+$\Callop_t(T,K)$ & prix en $t$ du call $(S_T-K)^+$ \\
+$U_t(T,x)$ & fonction potentielle : $\sum_y q_t(T,y)\,|y-x|$ \\
+$m_t(T,x)$ & masse de hausse : $\Pt_t(S_T=x,\ S_{T+1}=x+1)$ \\
+$\aloc_t(T,x)$ & paramètre local (formule de Dupire discrète) : $m_t(T,x)/q_t(T,x)$ \\
+$D_{T,x}$ & digitale $\ind\{S_T=x\}$ \\
+$\eta^\star$ & marge du test de mélange (\cref{alg:melange}) \\
+$g^\star$ & valeur du programme linéaire de recherche d'arbitrage (\cref{alg:arbitrage}) \\
+$\tau$ & seuil de décision numérique : $\tau=\NumTol$ \\
+\bottomrule
+\end{longtable}
+}

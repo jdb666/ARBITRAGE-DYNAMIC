@@ -1,0 +1,52 @@
+\section{Vocabulaire financier et objets mathématiques}
+\label{app:vocabulaire}
+
+Le tableau suivant associe à chaque terme financier utilisé dans la note l'objet
+mathématique correspondant. Le taux d'intérêt est nul partout.
+
+\medskip
+{\small
+\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.27\linewidth}>{\raggedright\arraybackslash}p{0.67\linewidth}@{}}
+\toprule
+Terme & Objet mathématique \\
+\midrule
+\endhead
+tick & pas de la grille des cours ; ici $1$ \\
+sous-jacent & processus des cours $S=(S_0,\dots,S_N)$ \\
+payoff & fonction $H:\Om\to\R$ ; montant $H(S)$ payé à la date $N$ \\
+titre d'Arrow--Debreu & payoff $\ind_\omega$ d'un chemin $\omega$ \\
+digitale & payoff indicateur, par exemple $D_{T,x}=\ind\{S_T=x\}$ ou $\ind\{S_{0:k}=z\}$ \\
+call de maturité $T$, prix d'exercice $K$ & payoff $(S_T-K)^+$ ; prix $\Callop_t(T,K)$ \\
+papillon & $(S_T-K+1)^+-2(S_T-K)^++(S_T-K-1)^+=\ind\{S_T=K\}$ \\
+calendar spread & $(S_{T+1}-K)^+-(S_T-K)^+$ ; prix $\Callop_t(T+1,K)-\Callop_t(T,K)$ \\
+cotation, probabilité de prix & probabilité $\Pt_t\in\Me(s_{0:t})$ ; prix
+  $\pi_t(H)=\E_{\Pt_t}[H]$ \\
+probabilité risque-neutre & probabilité sous laquelle les prix sont des martingales ; à
+  une date : $\Pt_t$ ; pour la dynamique : $Q$ \\
+AOA statique & absence d'arbitrage à une date : $\Pt_t\in\Me(s_{0:t})$
+  (\cref{prop:statique}) \\
+AOA dynamique & absence d'arbitrage avec échanges à toutes les dates
+  (\cref{def:arbitrage-dynamique,thm:principal}) \\
+stratégie autofinancée & stratégie $\theta$ financée par emprunt au taux nul ; gain
+  $G_\theta$~\eqref{eq:gain} \\
+calibration & choix de $\Pt_t$ pour reproduire des prix observés \\
+recalibration & choix d'une nouvelle cotation $\Pt_{t+1}$ à la date suivante \\
+recalibration compatible & $\Pt_{t+1}=\Pt_t(\,\cdot\mid S_{0:t+1}=s_{0:t+1})$
+  (\cref{def:compatible}) \\
+règle de recalibration connue & modèle de recalibration fini (\cref{def:modele}) \\
+règle de recalibration inconnue & cadre robuste : toute cotation de $\Me$ est possible
+  (\cref{def:robuste}) \\
+densité risque-neutre (RND) & $q_t(T,x)=\Pt_t(S_T=x)$ \\
+volatilité locale & paramètre local $\aloc_t(T,x)$ ; variance d'un pas $2\aloc_t(T,x)$
+  \eqref{eq:dupire-discret} \\
+surface de volatilité & famille $(\Callop_t(T,K))_{T,K}$, ou de façon équivalente
+  $(q_t(T,\cdot))_T$ \\
+numéraire & actif de prix strictement positif servant d'unité de compte ; ici, prix du
+  nœud $\rho_t(z)$ \\
+probabilité forward & probabilité associée à un numéraire ; ici $Q^z=Q(\,\cdot\mid
+  S_{0:k}=z)$ \\
+prix forward & rapport de deux prix ; ici $\alpha_t(z)=\rho_t(z{+})/\rho_t(z)$ \\
+\bottomrule
+\end{longtable}
+}

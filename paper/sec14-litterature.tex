@@ -1,0 +1,250 @@
+\section{Lien avec les travaux existants hors arbre}
+\label{sec:litterature}
+
+Cette section situe les résultats par rapport aux travaux en temps continu ou sur des
+espaces d'états généraux. Pour chaque famille de travaux, elle indique l'objet étudié, le
+résultat correspondant de cette note et la différence de cadre. Une dernière sous-section
+mentionne les travaux sur arbres.
+
+\paragraph{Sources.} Les descriptions ci-dessous reposent sur les résumés des travaux et sur
+des connaissances générales ; elles n'ont pas été vérifiées sur le texte intégral pour cette
+note. Les citations concernées portent la marque $^\dagger$. Les références bibliographiques
+(auteurs, titres, revues, volumes, pages) ont été vérifiées dans Crossref ou arXiv, sauf
+l'article de Dupire~\citenr{Dupire1994}, qui n'a pas de DOI.
+
+\subsection{Théorème fondamental de l'évaluation}
+
+Harrison et Kreps~\citenr{HarrisonKreps1979} puis Harrison et Pliska~\citenr{HarrisonPliska1981}
+ont établi, pour un nombre fini d'états et de dates, l'équivalence entre l'absence
+d'arbitrage et l'existence d'une probabilité équivalente sous laquelle les prix actualisés
+sont des martingales. Dalang, Morton et Willinger~\citenr{DMW1990} ont étendu cette
+équivalence au temps discret avec un espace d'états quelconque, et Delbaen et
+Schachermayer~\citenr{DelbaenSchachermayer1994} au temps continu, sous la condition
+« no free lunch with vanishing risk » et avec des martingales locales. Le manuel de Föllmer et
+Schied~\citenr{FollmerSchied2011} expose le cas discret.
+
+Le \cref{thm:principal} est le cas fini de ce théorème, appliqué à un marché particulier :
+les actifs sont les $3^N$ titres d'Arrow--Debreu $\ind_\omega$, leurs prix sont les
+cotations $\Pt_t(\omega)$, l'information contient les cotations elles-mêmes, et les prix
+terminaux sont $\Pt_N=\delta_S$. Ces deux dernières propriétés donnent la
+forme~\eqref{eq:mvm}. Quand le pas de la grille tend vers $0$ et $N$ vers l'infini, les titres
+d'Arrow--Debreu forment un continuum indexé par les chemins. Les marchés obligataires
+présentent une situation voisine, avec un continuum d'actifs indexé par les maturités ;
+Björk, Di Masi, Kabanov et Runggaldier~\citenr{Bjork1997} y utilisent des stratégies à valeurs
+mesures. Cette note reste en dimension finie.
+
+\subsection{Modèles de marché pour les prix d'options}
+
+Une famille de travaux modélise directement la dynamique des prix d'options cotés, ou d'une
+reparamétrisation de ces prix, au lieu de la déduire d'un modèle du sous-jacent. Deux
+conditions y apparaissent : à chaque date, les prix cotés sont sans arbitrage statique ; et
+il existe une probabilité commune sous laquelle tous les prix sont des martingales, ce qui
+impose une condition de dérive sur la reparamétrisation. Le \cref{thm:principal} formule
+exactement ces deux conditions sur l'arbre, pour la famille complète des payoffs de chemin ;
+le \cref{thm:rnd-dynamique} les formule pour les seules options européennes.
+
+Schönbucher~\citenr{Schonbucher1999} modélise les volatilités implicites d'un ensemble
+d'options et dérive les conditions d'absence d'arbitrage sur leur dynamique. Schweizer et
+Wissel étudient une structure par terme de volatilités implicites pour un prix d'exercice
+fixé~\citenr{SchweizerWissel2008a}, puis le cas de plusieurs prix
+d'exercice~\citenr{SchweizerWissel2008b} ; ils obtiennent des restrictions de dérive et des
+résultats d'existence pour les systèmes d'équations qui en résultent. Jacod et
+Protter~\citenr{JacodProtter2010} étudient la compatibilité entre des processus de prix
+donnés du sous-jacent et d'une famille d'options : l'existence d'une probabilité
+risque-neutre sous laquelle tous ces processus sont des martingales avec les bons paiements
+terminaux. Le \cref{thm:rnd-dynamique} caractérise cette compatibilité sur l'arbre, en termes
+de RND.
+
+Carmona~\citenr{Carmona2007} présente l'approche de Heath--Jarrow--Morton comme un cadre
+commun aux marchés de taux, de crédit et d'actions : on choisit une paramétrisation des prix
+cotés (un « code-book »), on écrit sa dynamique, et l'absence d'arbitrage fixe la dérive.
+Carmona et Nadtochiy utilisent la surface de volatilité locale comme
+paramétrisation~\citenr{CarmonaNadtochiy2009}, puis la densité de Lévy d'un modèle de Lévy
+tangent~\citenr{CarmonaNadtochiy2012} ; Carmona, Ma et Nadtochiy simulent des surfaces de
+volatilité implicite dans ce second cadre~\citenr{CarmonaMaNadtochiy2017}. Kallsen et
+Krühner~\citenr{KallsenKruhner2015} paramètrent les prix d'options par les caractéristiques
+d'un processus de Lévy inhomogène en temps. Buehler~\citenr{Buehler2006} étudie les modèles de
+courbes de variance forward, dont la propriété de martingale et la cohérence avec une famille
+paramétrique sont les conditions centrales.
+
+Dans cette note, les paramètres $\alpha$ jouent le rôle du code-book : le \cref{lem:alpha}
+est une bijection entre les cotations sans arbitrage statique et les fonctions
+$\alpha:\Vi\to\left]0,\tfrac12\right[$. Dans le cas markovien, $\alpha$ ne dépend que de la
+date et du niveau, et la \cref{prop:rnd-statique} est l'analogue discret de la paramétrisation
+par la volatilité locale. La \cref{prop:hjm} est l'analogue de la condition de dérive. La
+différence de cadre est la suivante : en temps continu, la dynamique du code-book est une
+équation différentielle stochastique et la condition porte sur sa dérive ; sur l'arbre, la
+dynamique est un ensemble fini de cotations suivantes possibles, et la condition devient la
+condition de mélange~\eqref{eq:melange-local}.
+
+\subsection{Cadre de Heath--Jarrow--Morton}
+
+Heath, Jarrow et Morton~\citenr{HJM1992} prennent pour donnée une courbe de taux forward
+initiale et une famille de dynamiques possibles pour cette courbe ; l'absence d'arbitrage
+restreint ces dynamiques et fixe la dérive des taux forward en fonction de leurs volatilités.
+Une version en temps discret sur arbre figure dans~\citenr{HJM1990}. La \cref{sec:hjm} établit
+la correspondance : prix des nœuds et prix des obligations, paramètres $\alpha$ et prix
+forward, probabilité conditionnelle $Q^z$ et probabilité forward. La
+relation~\eqref{eq:derive} est l'analogue de la condition de dérive.
+
+\subsection{Recalibration et modèles cohérents}
+
+En pratique, un modèle est recalibré chaque jour, et les paramètres recalibrés ne suivent
+pas la dynamique du modèle. Strobl~\citenr{Strobl2001} montre que la recalibration d'un arbre
+implicite, c'est-à-dire d'un modèle à volatilité locale déterministe, ne permet pas de valoriser
+les produits exotiques de façon cohérente si les volatilités locales changent. Le
+\cref{cor:deterministe} en est un analogue discret : une recalibration déterministe et
+incompatible crée un arbitrage. Herrmann et Muhle-Karbe~\citenr{HerrmannMuhleKarbe2017}
+étudient l'effet de la recalibration et de l'incertitude de modèle sur la couverture, en
+modélisant la volatilité implicite selon l'approche de Schönbucher. Les modèles à
+recalibration cohérente (« consistent recalibration ») de Richter et
+Teichmann~\citenr{RichterTeichmann2017} et de Harms, Stefanovits, Teichmann et
+Wüthrich~\citenr{Harms2018} laissent évoluer les paramètres d'un modèle de taux et imposent à
+cette évolution une condition de type HJM. Un modèle de recalibration qui satisfait le
+critère~\eqref{eq:melange-local} est un modèle à recalibration cohérente sur l'arbre
+trinomial, où les paramètres recalibrés sont tous les paramètres $\alpha$ du sous-arbre.
+
+\subsection{Martingales à valeurs mesures et information}
+
+La relation~\eqref{eq:mvm} dit que $(\Pt_t)_t$ est une martingale à valeurs mesures qui se
+termine en une masse de Dirac. Cox et Källblad~\citenr{CoxKallblad2017} utilisent la loi
+conditionnelle de la valeur terminale, qui est une martingale à valeurs mesures, comme
+variable d'état d'un problème de programmation dynamique ; ils en tirent des bornes sans
+modèle pour les options asiatiques. Ici, la martingale à valeurs mesures est la suite des
+cotations elles-mêmes.
+
+Brody, Hughston et Macrina~\citenr{BrodyHughstonMacrina2008} construisent les prix comme des
+espérances conditionnelles des flux futurs sachant un processus d'information. La
+relation~\eqref{eq:mvm} a la même structure : les étiquettes $C_t$ sont l'information, et la
+cotation $\Pt_t$ est la loi conditionnelle du chemin sachant cette information. Une
+recalibration est alors une mise à jour bayésienne de la loi du chemin. Une recalibration
+déterministe et incompatible n'est pas un conditionnement, ce qui explique l'arbitrage du
+\cref{cor:deterministe}.
+
+\subsection{Finance robuste et sans modèle}
+
+Davis et Hobson~\citenr{DavisHobson2007} caractérisent les prix d'options européennes
+compatibles avec l'absence d'arbitrage et distinguent l'arbitrage indépendant du modèle et
+l'arbitrage faible. Acciaio, Beiglböck, Penkner et Schachermayer~\citenr{ABPS2016} démontrent
+une version sans modèle du théorème fondamental et du théorème de sur-réplication. Bouchard et
+Nutz~\citenr{BouchardNutz2015} traitent un ensemble non dominé de probabilités en temps
+discret. Burzoni, Frittelli, Hou, Maggis et Obłój~\citenr{Burzoni2019} développent une théorie
+ponctuelle, scénario par scénario, de l'arbitrage en temps discret. Le transport optimal
+martingale~\citenr{BHLP2013,GHLT2014} donne les bornes de prix des produits exotiques à
+marginales fixées.
+
+Dans ces travaux, les options sont en général achetées à la date $0$ et conservées, le
+sous-jacent est échangé dynamiquement, et l'incertitude porte sur la trajectoire du
+sous-jacent. Dans la version robuste de cette note, tous les payoffs sont échangés
+dynamiquement, l'incertitude porte sur les cotations futures, et l'espace des chemins est
+l'arbre entier, dont chaque chemin est possible. Le \cref{thm:robuste} montre que, sans
+restriction sur les cotations futures, l'échange dynamique des options ne produit pas
+d'arbitrage robuste au-delà des conditions statiques de chaque date. La distinction entre les
+versions~(a) et~(b) du \cref{lem:stiemke} correspond au choix de la notion d'arbitrage dans
+ces travaux : gain positif ou nul et non nul, ou gain strictement positif sur chaque
+scénario. Le cas « Zéro » du \cref{tab:strategie} illustre la différence.
+
+Le théorème de Strassen~\citenr{Strassen1965} caractérise l'existence d'une martingale à deux
+dates de marginales données par l'ordre convexe, et le théorème de
+Kellerer~\citenr{Kellerer1972} l'existence d'une martingale markovienne pour une famille de
+marginales croissante dans l'ordre convexe. Les conditions de Carr et
+Madan~\citenr{CarrMadan2005} et de Davis et Hobson~\citenr{DavisHobson2007} portent sur les
+prix de calls : calendar spreads et papillons positifs. La \cref{prop:rnd-statique} est
+l'analogue sur l'arbre trinomial : la contrainte d'un tick par pas ajoute la borne supérieure
+de~\eqref{eq:potentiel-encadrement}, et la condition « chaque chemin est chargé » rend les
+inégalités strictes.
+
+\subsection{Densités risque-neutres, volatilité locale et projection markovienne}
+
+Breeden et Litzenberger~\citenr{BreedenLitzenberger1978} obtiennent la densité risque-neutre
+comme dérivée seconde des prix de calls en le prix d'exercice ; la
+formule~\eqref{eq:breeden} en est la version discrète exacte. Dupire~\citenr{Dupire1994}
+exprime la volatilité locale par les dérivées des prix de calls en la maturité et en le prix
+d'exercice ; la formule~\eqref{eq:dupire-discret} en est l'analogue discret.
+Gyöngy~\citenr{Gyongy1986} montre qu'un processus d'Itô a les mêmes marginales qu'une
+diffusion markovienne dont le coefficient de diffusion est l'espérance conditionnelle du
+coefficient initial ; Brunick et Shreve~\citenr{BrunickShreve2013} étendent ce résultat à des
+fonctionnelles du chemin. L'égalité $\aloc(T,x)=\E_P[\alpha_P(S_{0:T})\mid S_T=x]$ de la
+\cref{prop:rnd-statique} est la version discrète du résultat de Gyöngy. Le modèle SANOS de
+Buehler, Horvath, Kratsios, Limmer et Saqur~\citenr{SANOS2026} représente des surfaces de prix
+d'options sans arbitrage statique au moyen de densités de transition en espace discret, ce qui
+est proche, dans son principe, de la paramétrisation par $\aloc$.
+
+\subsection{Modèles génératifs de surfaces et arbitrage dynamique}
+
+Cont et da Fonseca~\citenr{ContDaFonseca2002} décrivent statistiquement la dynamique des
+surfaces de volatilité implicite par des facteurs. Cont et Vuletić~\citenr{ContVuletic2023}
+simulent des surfaces de volatilité implicite sans arbitrage statique. Cohen, Reisinger et
+Wang~\citenr{CohenReisingerWang2023} construisent des modèles de marché à équations
+différentielles stochastiques neuronales qui respectent les contraintes d'absence d'arbitrage
+statique et dynamique. Wiese et al.~\citenr{Wiese2021} simulent conjointement des sous-jacents et
+des prix d'options. Buehler, Murray, Pakkanen et Wood partent d'un simulateur statistique et
+construisent une probabilité risque-neutre équivalente, la probabilité martingale d'entropie
+minimale, par couverture profonde~\citenr{BuehlerMPW2021} ; ils étendent la méthode aux marchés
+avec frictions au moyen de probabilités « presque martingales »~\citenr{BuehlerMPW2022}. Le
+modèle DYSANOS de Buehler, Horvath, Kratsios et Wiese~\citenr{DYSANOS2026} génère des
+trajectoires de surfaces SANOS et teste numériquement l'absence d'arbitrage dynamique sur un
+univers de $48$ options.
+
+Un simulateur de surfaces fournit des scénarios de cotations futures, c'est-à-dire des
+alternatives au sens de cette note, avec une probabilité statistique. L'absence d'arbitrage
+dynamique demande une probabilité équivalente sous laquelle tous les prix simulés sont des
+martingales : c'est la condition~(ii) du \cref{thm:principal}. Dans une simulation par
+trajectoires indépendantes, chaque état n'a qu'un successeur simulé, et les espérances
+conditionnelles doivent être estimées. Sur l'arbre, la structure conditionnelle est explicite
+et le test est exact (\cref{alg:global}). La sélection entropique de la
+\cref{sec:entropie} est l'analogue fini de la probabilité martingale d'entropie minimale
+de~\citenr{BuehlerMPW2021}.
+
+\subsection{Transport optimal, entropie et problèmes de Schrödinger}
+
+Avellaneda, Friedman, Holmes et Samperi~\citenr{Avellaneda1997} calibrent une surface de
+volatilité en minimisant l'entropie relative par rapport à une probabilité a priori.
+Csiszár~\citenr{Csiszar1975} étudie la géométrie des projections pour la divergence de
+Kullback--Leibler ; la \cref{prop:entropie} en utilise une conséquence. Benamou et
+Brenier~\citenr{BenamouBrenier2000} reformulent le transport optimal quadratique en variables
+densité--moment, ce qui rend le problème convexe ; le changement de variables~\eqref{eq:mu}
+suit le même principe. Les projections de Bregman itérées~\citenr{BCCNP2015} et la revue de
+Peyré et Cuturi~\citenr{PeyreCuturi2019} décrivent le calcul des problèmes de transport
+régularisés par l'entropie.
+
+Le transport optimal martingale~\citenr{BHLP2013,GHLT2014} et ses formulations dynamiques de
+type Benamou--Brenier~\citenr{Backhoff2020,HuesmannTrevisan2019} portent sur les martingales à
+valeurs réelles, c'est-à-dire sur la trajectoire du sous-jacent. Le problème de cette note se
+situe un niveau au-dessus : la contrainte de martingale porte sur le processus à valeurs
+mesures $(\Pt_t)$. Les problèmes de Schrödinger martingales relient l'entropie et la
+contrainte de martingale : Henry-Labordère~\citenr{HenryLabordere2019} en déduit une classe de
+modèles à volatilité stochastique ; De March et Henry-Labordère~\citenr{DeMarchHenryLabordere2019}
+construisent des volatilités implicites sans arbitrage par l'algorithme de Sinkhorn ;
+Guyon~\citenr{Guyon2024} résout la calibration jointe aux smiles du S\&P~500 et du VIX. Cette
+dernière calibration utilise des options sur le VIX, dont le paiement dépend de prix futurs
+d'options : c'est la source d'information~(b) de la \cref{sec:calibration}. Guo, Loeper et
+Wang~\citenr{GuoLoeperWang2022} calibrent des modèles à volatilité locale et stochastique par
+transport optimal. Benamou, Chazareix et Loeper~\citenr{BenamouChazareixLoeper2024} relient le
+transport entropique au transport martingale et l'appliquent à la calibration ; Benamou,
+Chazareix, Hoffmann, Loeper et Vialard~\citenr{BenamouCHLV2024} étudient un transport optimal
+entropique de semi-martingales. Le problème~\eqref{eq:entropie} est un problème de Schrödinger
+martingale posé sur l'arbre d'information, avec une contrainte de martingale sur les cotations.
+
+\subsection{Travaux sur arbres}
+
+Rubinstein~\citenr{Rubinstein1994} et Derman, Kani et Chriss~\citenr{DermanKaniChriss1996}
+construisent des arbres binomiaux et trinomiaux implicites qui reproduisent les prix
+d'options d'une date. Derman et Kani~\citenr{DermanKani1998} font évoluer les volatilités
+locales d'un arbre implicite et imposent des conditions d'absence d'arbitrage à cette
+évolution ; c'est le travail le plus proche de cette note, avec un arbre recombinant et des
+volatilités locales markoviennes. Britten-Jones et Neuberger~\citenr{BrittenJonesNeuberger2000}
+caractérisent les processus de prix compatibles avec des prix d'options donnés dans un cadre
+à volatilité stochastique. La version discrète du cadre HJM~\citenr{HJM1990} est un modèle sur
+arbre.
+
+\subsection{Bilan}
+
+Les mathématiques du \cref{thm:principal} sont celles du théorème fondamental de
+l'évaluation en univers fini. Les éléments propres à cette note sont : la formulation sur
+l'arbre trinomial non recombinant avec les paramètres $\alpha$ et des étiquettes de cotation ;
+le \cref{cor:deterministe} et les contre-exemples de la \cref{sec:exemples} ; la version
+robuste (\cref{thm:robuste}), qui donne un sens exact à l'énoncé du notebook ; la traduction
+en RND (\cref{prop:rnd-statique,thm:rnd-dynamique}) et l'\cref{ex:marginales} ; la condition de
+dérive (\cref{prop:hjm}) ; et les tests par programmation linéaire. Nous n'avons pas trouvé
+d'énoncé identique dans la littérature ; la recherche n'a pas été systématique.

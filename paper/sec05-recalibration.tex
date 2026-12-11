@@ -1,0 +1,148 @@
+\section{Cotations successives et modèles de recalibration}
+\label{sec:recalibration}
+
+Cette section décrit les cotations aux dates $1,\dots,N-1$ et l'information dont dispose
+l'agent sur les cotations futures. Elle définit ensuite les stratégies dynamiques et
+l'arbitrage dynamique.
+
+\subsection{Prix à la date \texorpdfstring{$t$}{t}}
+
+À la date $t$, le début $s_{0:t}$ du chemin est observé. Le marché cote une probabilité
+$\Pt_t\in\Me(s_{0:t})$ et le prix à la date $t$ d'un payoff $H$ est
+\begin{equation}\label{eq:prixt}
+\pi_t(H)=\E_{\Pt_t}[H]=\sum_{\omega\in\Om(s_{0:t})}\Pt_t(\omega)\,H(\omega).
+\end{equation}
+La condition $\Pt_t\in\Me(s_{0:t})$ est l'AOA statique à la date $t$
+(\cref{prop:statique}). En particulier $\Pt_t(\omega)=\pi_t(\ind_\omega)$ est la valeur à la
+date $t$ d'une unité du titre $\ind_\omega$. Un agent qui a acheté une unité de $\ind_\omega$
+à la date $0$ au prix $\Pt_0(\omega)$ détient à la date $t$ un actif qui vaut
+$\Pt_t(\omega)$. À la date $N$, le chemin est entièrement connu et $\Pt_N=\delta_s$ : le titre
+$\ind_\omega$ vaut $1$ si $\omega=s$ et $0$ sinon.
+
+\subsection{Recalibration compatible}
+
+\begin{definition}[Recalibration compatible]\label{def:compatible}
+La cotation de la date $t+1$ est \emph{compatible} avec celle de la date $t$ si
+\[
+\Pt_{t+1}=\Pt_t\bigl(\,\cdot\mid S_{0:t+1}=s_{0:t+1}\bigr).
+\]
+\end{definition}
+
+D'après le \cref{lem:alpha}, la recalibration est compatible si et seulement si
+$\alpha_{\Pt_{t+1}}(w)=\alpha_{\Pt_t}(w)$ pour tout nœud interne $w\succeq s_{0:t+1}$ : la
+cotation de la date $t+1$ conserve les paramètres de la cotation de la date $t$ sur le
+sous-arbre atteint. Si toutes les recalibrations sont compatibles, alors
+$\Pt_t=\Pt_0(\,\cdot\mid S_{0:t}=s_{0:t})$ pour tout $t$. Dans ce cas les prix
+$\Pt_t(\omega)$ sont des $\Pt_0$-martingales et il n'existe pas d'arbitrage dynamique ; c'est
+le cas $Q=\Pt_0$ du \cref{thm:principal}.
+
+Une recalibration \emph{incompatible} remplace certains paramètres $\alpha$ par d'autres
+valeurs. Pour étudier l'arbitrage, il faut savoir quelles cotations futures sont possibles
+et dans quels états d'information. Le cadre suivant décrit cette information.
+
+\subsection{Modèles de recalibration}
+
+\begin{definition}[Modèle de recalibration]\label{def:modele}
+Soient $\Pt_0\in\Me(r)$ et $\Cc$ un ensemble fini d'\emph{étiquettes}. Un \emph{modèle de
+recalibration} est la donnée de :
+\begin{enumerate}[label=(\alph*)]
+\item un ensemble fini $\Omh\subset\Om\times\Cc^{N-1}$ d'\emph{issues}
+  $\omh=(\omega,c)$, $c=(c_1,\dots,c_{N-1})$ ; on note $S_k(\omh)=\omega_k$ et
+  $C_t(\omh)=c_t$ ;
+\item pour chaque date $t$, l'\emph{état d'information}
+  $h_t(\omh)=(\omega_{0:t},c_{1:t})$ ; l'ensemble des états de la date $t$ est
+  $\Hc_t=\{h_t(\omh):\omh\in\Omh\}$, avec $\Hc_0=\{(s_0)\}$ et $\Hc_N=\Omh$ ;
+\item pour chaque $t\in\{1,\dots,N-1\}$ et chaque $h=(v,c_{1:t})\in\Hc_t$, une cotation
+  $\Pt_t(h)\in\Me(v)$ ; pour $t=0$, la cotation $\Pt_0$ ; pour $t=N$,
+  $\Pt_N(\omh)=\delta_\omega$.
+\end{enumerate}
+Pour $h\in\Hc_t$ avec $t<N$, on note $\succs(h)$ l'ensemble des états de $\Hc_{t+1}$ qui
+prolongent $h$, et $\succs_e(h)$ ceux dont le dernier pas vaut $e\in\Ec$. Le modèle vérifie :
+\begin{enumerate}[label=(H\arabic*)]
+\item \emph{tout pas est possible} : $\succs_e(h)\neq\emptyset$ pour tous $t<N$,
+  $h\in\Hc_t$ et $e\in\Ec$ ;
+\item \emph{les étiquettes identifient les cotations} : si $h',h''\in\succs_e(h)$ sont
+  distincts, alors $\Pt_{t+1}(h')\neq\Pt_{t+1}(h'')$.
+\end{enumerate}
+On note $\Gc_t$ la tribu sur $\Omh$ engendrée par $h_t$, c'est-à-dire par
+$(S_{0:t},C_{1:t})$, et $\Pt_t$ la mesure aléatoire $\omh\mapsto\Pt_t(h_t(\omh))$.
+\end{definition}
+
+La date $N$ n'a pas d'étiquette : le chemin complet détermine $\Pt_N$. L'hypothèse~(H2)
+garantit que l'étiquette $C_{t+1}$ est une fonction du chemin et de la cotation observée ;
+la tribu $\Gc_t$ est alors engendrée par $(S_{0:t},\Pt_1,\dots,\Pt_t)$ et l'agent n'utilise
+aucune information autre que les cours et les cotations. Le choix canonique est
+$C_t=\Pt_t$ : l'étiquette est la cotation elle-même. Les étiquettes finies rendent
+l'arbre d'information fini et les critères calculables.
+
+Toutes les issues de $\Omh$ sont considérées comme possibles. Le modèle ne contient aucune
+probabilité « historique » : il décrit seulement l'ensemble des scénarios. Une règle de
+recalibration est \emph{déterministe} si $|\succs_e(h)|=1$ pour tous $h$ et $e$ ; la cotation
+suivante est alors une fonction du chemin.
+
+\begin{exemple}[Recalibration en un nœud]\label{ex:modele-un-noeud}
+Soit $N=2$ et $\Pt_0\in\Me(r)$. Notons $u=(s_0,s_0+1)$. Soit $\mathcal A$ un ensemble fini
+de valeurs dans $\left]0,\tfrac12\right[$. Les issues sont les couples $(\omega,c_1)$ avec
+$c_1\in\mathcal A$ si $\omega_1=s_0+1$ et $c_1=0$ sinon. Si $\omega_1=s_0+1$, la cotation de la
+date $1$ est la probabilité de $\Me(u)$ de paramètre $\alpha(u)=c_1$ ; sinon elle est
+compatible. Le modèle a $3|\mathcal A|+6$ issues. Pour $\mathcal A=\{\alpha_{\Pt_0}(u)\}$, il
+est compatible.
+\end{exemple}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=1cm,y=0.8cm,
+  st/.style={draw,rounded corners=2pt,font=\scriptsize,inner sep=2.5pt,align=center},
+  lab/.style={font=\scriptsize}]
+\node[st] (h0) at (0,0) {$h_0=(s_0)$\\ $\Pt_0$ : $\alpha\equiv\tfrac14$};
+\node[st] (h1) at (6,2.4) {$(u,\ c_1=\tfrac18)$\\ $\Pt_1$ : $\alpha(u)=\tfrac18$};
+\node[st] (h2) at (6,0.8) {$(u,\ c_1=\tfrac38)$\\ $\Pt_1$ : $\alpha(u)=\tfrac38$};
+\node[st] (h3) at (6,-0.8) {$((s_0,s_0),\ 0)$\\ compatible};
+\node[st] (h4) at (6,-2.4) {$((s_0,s_0-1),\ 0)$\\ compatible};
+\draw[-{Stealth}] (h0.east)--(h1.west) node[lab,midway,above,sloped] {$w=\NumExThreeWeightLow$};
+\draw[-{Stealth}] (h0.east)--(h2.west) node[lab,midway,above,sloped] {$w=\NumExThreeWeightHigh$};
+\draw[-{Stealth}] (h0.east)--(h3.west) node[lab,midway,below,sloped] {$w=\NumExThreeWeightMid$};
+\draw[-{Stealth}] (h0.east)--(h4.west) node[lab,midway,below,sloped] {$w=\NumExThreeWeightDown$};
+\end{tikzpicture}
+\caption{États d'information des dates $0$ et $1$ pour le modèle de
+l'\cref{ex:modele-un-noeud} avec $\Pt_0$ de paramètres $\alpha\equiv\tfrac14$ et
+$\mathcal A=\{\tfrac18,\tfrac38\}$ ; $u=(s_0,s_0+1)$. Chaque état de la date $1$ a trois
+successeurs à la date $2$ (non dessinés). Les poids $w$ sont ceux du critère de mélange
+local~\eqref{eq:melange-local} ; ils sont calculés à l'\cref{ex:strategie}.}
+\label{fig:info}
+\end{figure}
+
+\subsection{Stratégies dynamiques et arbitrage dynamique}
+
+\begin{definition}[Stratégie dynamique, arbitrage dynamique]\label{def:arbitrage-dynamique}
+Une \emph{stratégie dynamique} est une suite $\theta=(\theta_t)_{0\le t<N}$ de fonctions
+$\theta_t:\Hc_t\to\R^{\Om}$. Dans l'état $h\in\Hc_t$, l'agent détient $\theta_t(h)(\omega)$
+unités du titre $\ind_\omega$ entre $t$ et $t+1$ ; il les achète en $t$ au prix
+$\Pt_t(h)(\omega)$ et les revend en $t+1$ au prix coté en $t+1$. Les achats sont financés
+par emprunt au taux nul. Le \emph{gain} de $\theta$ est la variable aléatoire sur $\Omh$
+\begin{equation}\label{eq:gain}
+G_\theta=\sum_{t=0}^{N-1}\ \sum_{\omega\in\Om}\theta_t(h_t)(\omega)\,
+\bigl(\Pt_{t+1}(\omega)-\Pt_t(\omega)\bigr),
+\end{equation}
+où $\Pt_t(\omega)$ désigne la variable aléatoire $\omh\mapsto\Pt_t(h_t(\omh))(\omega)$. Un
+\emph{arbitrage dynamique} est une stratégie telle que $G_\theta(\omh)\ge0$ pour tout
+$\omh\in\Omh$ et $G_\theta(\omh)>0$ pour au moins un $\omh\in\Omh$.
+\end{definition}
+
+La quantité $G_\theta$ est la richesse finale d'un agent parti d'une richesse nulle. Tout
+payoff $H$ est la combinaison $\sum_\omega H(\omega)\ind_\omega$ ; une position dans $H$ est
+donc une position dans les titres $\ind_\omega$. Le sous-jacent est aussi inclus : comme
+$\Pt_t\in\Mc(s_{0:t})$, le prix en $t$ du payoff $S_N$ vaut $\E_{\Pt_t}[S_N]=s_t$, et détenir
+une unité de $S_N$ entre $t$ et $t+1$ rapporte $S_{t+1}-S_t$. Les stratégies statiques de la
+\cref{sec:statique} sont les stratégies dynamiques qui ne changent pas de position.
+
+\subsection{Règle connue, règle inconnue}
+\label{sec:connue-inconnue}
+
+Dans un modèle de recalibration, l'agent connaît en chaque état l'ensemble fini des
+cotations suivantes possibles. C'est le sens précis de « règle de recalibration connue ».
+Une règle peut être connue et aléatoire : plusieurs cotations suivantes sont possibles, et
+l'agent ne sait pas laquelle sera cotée. La \cref{sec:robuste} traite la « règle inconnue » :
+l'agent considère comme possible toute cotation de $\Me$ à chaque date. Ce second cadre n'est
+pas un modèle de recalibration au sens de la \cref{def:modele}, car l'ensemble des cotations
+possibles est infini ; il se ramène néanmoins au premier par un argument de sous-modèle fini.

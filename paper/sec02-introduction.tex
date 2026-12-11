@@ -1,0 +1,82 @@
+\section{Introduction}
+\label{sec:introduction}
+
+\subsection{Énoncé étudié}
+
+Un notebook de travail intitulé « Dynamic arbitrage » considère l'espace des trajectoires
+d'un arbre trinomial non recombinant. Le cours d'un actif évolue sur une grille dont le pas
+est le tick ; sur une période, le cours monte d'un tick, reste constant ou baisse d'un tick.
+L'horizon $N$ est fixé et l'espace des trajectoires est supposé exact : le cours parcourt
+effectivement l'un des $3^N$ chemins de l'arbre. À la date $0$, le théorème d'absence
+d'opportunité d'arbitrage (AOA) statique donne les prix de tous les actifs, options comprises,
+par une probabilité martingale $\Pt_0$. Une telle probabilité est déterminée par un poids
+$\alpha(S_0,\dots,S_k)$ attaché à chaque chemin partiel ; ce poids fixe la loi conditionnelle
+du pas suivant. À la date $1$, l'AOA statique donne les prix par une nouvelle probabilité
+$\Pt_1$. Le notebook distingue deux cas : $\Pt_1$ est la probabilité conditionnelle
+$\Pt_0(\,\cdot\mid S_1)$ (cas compatible), ou $\Pt_1$ est une autre probabilité martingale
+(cas incompatible). Il énonce enfin :
+
+\begin{quote}\itshape
+Une dynamique où les probabilités $\Pt_0,\Pt_1,\Pt_2,\dots,\Pt_{N-1}$ sont incompatibles ne
+génère pas d'opportunités d'arbitrage.
+\end{quote}
+
+L'énoncé ne précise pas ce que l'agent sait des cotations futures. Or la réponse dépend de
+cette information. Un agent qui connaît la règle de recalibration peut construire des
+stratégies qui exploitent cette règle ; un agent qui ne la connaît pas doit se protéger contre
+toutes les cotations futures possibles. Cette note donne un cadre précis aux deux situations
+et démontre dans chacune un critère exact.
+
+\subsection{Réponse et contribution principale}
+
+La contribution principale est le \cref{thm:principal}. Un \emph{modèle de recalibration}
+décrit les cotations futures possibles par un arbre fini d'états d'information : chaque état
+contient le début du chemin et les étiquettes des cotations déjà observées. Le théorème
+affirme que l'absence d'arbitrage dynamique équivaut à l'existence d'une probabilité $Q$ sur
+les issues, qui charge chaque issue, telle que
+\begin{equation}\label{eq:intro-mvm}
+\Pt_t(A)=Q\bigl(S\in A\mid\Gc_t\bigr)\qquad\text{pour tout } A\subset\Om
+\text{ et tout } t\in\{0,\dots,N\}.
+\end{equation}
+La relation~\eqref{eq:intro-mvm} dit que le processus à valeurs mesures $(\Pt_t)_t$ est une
+$Q$-martingale qui se termine en la masse de Dirac du chemin réalisé. Sa forme locale est un
+test de mélange : en chaque état, la cotation courante est une combinaison à poids
+strictement positifs des cotations suivantes possibles (\cref{eq:melange-local}).
+
+Trois conséquences répondent à la question du notebook.
+\begin{enumerate}[label=(\alph*)]
+\item Si la règle de recalibration est connue et déterministe (une seule cotation possible
+  par branche) et si elle n'est pas compatible, il existe un arbitrage
+  (\cref{cor:deterministe}). L'énoncé du notebook est faux dans ce cas.
+\item Si la règle est connue mais aléatoire, l'absence d'arbitrage équivaut au test de
+  mélange. Le test peut réussir ou échouer (\cref{sec:exemples}).
+\item Si la règle est inconnue, au sens où toute cotation martingale qui charge chaque chemin
+  est un scénario possible, aucune stratégie n'est un arbitrage dans tous les scénarios
+  (\cref{thm:robuste}). L'énoncé du notebook est vrai dans ce sens. Les seules contraintes
+  sont alors statiques, date par date.
+\end{enumerate}
+
+Le \cref{thm:principal} est une application directe du théorème fondamental de l'évaluation
+en temps discret et en univers fini~\citenr{HarrisonKreps1979,HarrisonPliska1981}. Les actifs
+sont les $3^N$ titres d'Arrow--Debreu $\ind_\omega$, dont les prix successifs sont
+$\Pt_0(\omega),\Pt_1(\omega),\dots$ ; la forme~\eqref{eq:intro-mvm} découle de la propriété
+de la tour. La contribution de la note est donc la formulation (arbre trinomial, paramètres
+$\alpha$, étiquettes de cotation), les contre-exemples, la version robuste, la traduction en
+densités risque-neutres et les tests par programmation linéaire. Nous n'avons pas trouvé
+d'énoncé identique dans la littérature ; notre recherche n'a pas été systématique
+(\cref{sec:litterature}).
+
+\subsection{Organisation}
+
+La \cref{sec:cadre} définit l'arbre, les probabilités martingales et leur paramétrisation par
+les $\alpha$. La \cref{sec:statique} traite l'AOA statique à une date. La
+\cref{sec:recalibration} définit les modèles de recalibration, les stratégies et l'arbitrage
+dynamique. La \cref{sec:theoreme} énonce et commente le théorème principal. La
+\cref{sec:exemples} détaille les exemples, dont une stratégie à coût nul qui exploite une
+recalibration déterministe. La \cref{sec:robuste} traite la règle inconnue. La \cref{sec:rnd} traduit les
+conditions en densités risque-neutres. La \cref{sec:hjm} donne la condition de dérive des
+paramètres $\alpha$. La \cref{sec:calibration} discute la calibration jointe des cotations et
+de la règle. Les \cref{sec:methodes,sec:experiences} décrivent les algorithmes et les
+vérifications numériques. La \cref{sec:litterature} situe les résultats dans la littérature.
+Les preuves sont en \cref{app:preuves} ; l'\cref{app:vocabulaire} relie le vocabulaire
+financier aux objets mathématiques.

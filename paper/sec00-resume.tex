@@ -1,0 +1,57 @@
+\begin{abstract}
+\noindent\textbf{Question.}
+Le cours d'un actif évolue sur une grille de pas $1$ (le tick), d'au plus un tick par
+période, entre les dates $0$ et $N$. À chaque date $t$, le marché cote tous les payoffs
+écrits sur la trajectoire au moyen d'une probabilité de prix $\Pt_t$ sur les chemins.
+L'absence d'arbitrage statique impose que $\Pt_t$ soit une probabilité martingale qui charge
+chaque chemin encore possible. Un notebook de travail énonce qu'une suite de cotations
+$\Pt_0,\Pt_1,\dots,\Pt_{N-1}$ \emph{incompatibles} (c'est-à-dire avec
+$\Pt_{t+1}\neq\Pt_t(\,\cdot\mid S_{0:t+1}=s_{0:t+1})$) ne crée pas d'arbitrage. Cette note
+établit dans quel cadre cet énoncé est vrai.
+
+\smallskip\noindent\textbf{Cadre.}
+Les chemins forment un arbre trinomial non recombinant à $3^N$ chemins. Une probabilité
+martingale est déterminée par un paramètre $\alpha(v)\in[0,\tfrac12]$ en chaque nœud
+interne~$v$. Pour décrire l'incertitude sur les cotations futures, nous adjoignons au chemin
+une suite d'étiquettes qui identifient les cotations successives. L'ensemble fini
+$\Omh$ des issues (chemin, étiquettes) et l'application qui associe une cotation à chaque
+état d'information forment un \emph{modèle de recalibration}. Un agent échange à chaque date
+tous les payoffs aux prix cotés.
+
+\smallskip\noindent\textbf{Résultat principal.}
+Le \cref{thm:principal} montre que l'absence d'arbitrage dynamique équivaut à l'existence
+d'une probabilité $Q$ sur $\Omh$, qui charge chaque issue, telle que
+$\Pt_t(A)=Q(S\in A\mid\Gc_t)$ pour tout ensemble de chemins $A$ et toute date $t$. Une forme
+locale équivalente se teste par programmation linéaire : en chaque état, la cotation courante
+est un mélange à poids strictement positifs des cotations suivantes possibles. Le théorème est
+le théorème fondamental de l'évaluation en univers fini, appliqué aux $3^N$ titres
+d'Arrow--Debreu ; sa contribution est la formulation, pas la méthode de preuve.
+
+\smallskip\noindent\textbf{Conséquences.}
+(i) Une règle de recalibration connue et déterministe qui n'est pas compatible crée un
+arbitrage (\cref{cor:deterministe}) ; l'énoncé du notebook est donc faux dans ce cas.
+(ii) Si toute cotation de $\Me$ est un scénario possible (règle inconnue), aucune stratégie
+n'est un arbitrage dans tous les scénarios (\cref{thm:robuste}) ; l'énoncé du notebook est
+vrai dans ce sens. (iii) La moyenne des paramètres $\alpha$ au premier nœud est nécessaire mais
+pas suffisante (\cref{ex:piege}) ; la dérive des paramètres $\alpha_t(v)$ est fixée par leur
+covariance avec les prix des nœuds, comme dans le cadre de Heath--Jarrow--Morton
+(\cref{prop:hjm}). (iv) En termes de densités risque-neutres $q_t(T,x)=\Pt_t(S_T=x)$, les
+conditions statiques s'écrivent $0<U_t(T+1,x)-U_t(T,x)<q_t(T,x)$ avec la fonction potentielle
+$U_t(T,x)=\sum_y q_t(T,y)\,|y-x|$ (\cref{prop:rnd-statique}) ; la condition dynamique impose
+$q_t(T,\cdot)=Q(S_T\in\cdot\mid\Gc_t)$ avec une même $Q$ pour toutes les maturités
+(\cref{thm:rnd-dynamique}). Ce critère sur les marginales est strictement plus faible que le
+critère sur les chemins (\cref{ex:marginales}). (v) Les cotations réalisées ne permettent pas
+d'identifier la règle de recalibration (\cref{prop:non-identifiable}) ; des instruments écrits
+sur des prix futurs ou une sélection entropique lèvent cette indétermination.
+
+\smallskip\noindent\textbf{Méthodes et vérifications.}
+Les critères se testent par des programmes linéaires (algorithmes~\ref{alg:melange}
+à~\ref{alg:robuste}). Un script Python vérifie tous les nombres des exemples en arithmétique
+exacte et compare, sur des modèles aléatoires, le test local de mélange à une recherche directe
+d'arbitrage. Les deux méthodes donnent le même verdict sur tous les modèles testés
+(\cref{tab:aleatoire}). La \cref{sec:litterature} situe ces résultats par rapport aux travaux
+en temps continu ou hors arbre : théorème fondamental de l'évaluation, modèles de marché pour
+les prix d'options, cadre de Heath--Jarrow--Morton, recalibration cohérente, martingales à
+valeurs mesures, finance robuste, transport optimal martingale et modèles génératifs de
+surfaces de volatilité.
+\end{abstract}

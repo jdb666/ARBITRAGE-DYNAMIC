@@ -1,0 +1,67 @@
+bib_key,identifier,verdict,registry_title,first_author,year,journal,volume(issue):pages,note
+ABPS2016,10.1111/mafi.12060,matches,A MODEL‐FREE VERSION OF THE FUNDAMENTAL THEOREM OF ASSET PRICING AND THE SUPER‐REPLICATION THEOREM,B. Acciaio,2016,Mathematical Finance,26(2):233-251,
+Avellaneda1997,10.1080/135048697334827,matches,Calibrating volatility surfaces via relative-entropy minimization,Marco Avellaneda,1997,Applied Mathematical Finance,4(1):37-64,
+BCCNP2015,10.1137/141000439,matches,Iterative Bregman Projections for Regularized Transportation Problems,Jean-David Benamou,2015,SIAM Journal on Scientific Computing,37(2):A1111-A1138,
+BHLP2013,10.1007/s00780-013-0205-8,matches,Model-independent bounds for option prices—a mass transport approach,Mathias Beiglböck,2013,Finance and Stochastics,17(3):477-501,
+Backhoff2020,10.1214/20-aop1422,matches,Martingale Benamou–Brenier: A probabilistic perspective,Julio Backhoff-Veraguas,2020,The Annals of Probability,48(5):2258-2289,
+BenamouBrenier2000,10.1007/s002110050002,matches,A computational fluid mechanics solution to the Monge-Kantorovich mass transfer problem,Jean-David Benamou,2000,Numerische Mathematik,84(3):375-393,
+BenamouCHLV2024,arXiv:2408.09361,matches (arXiv record),Entropic Semi-Martingale Optimal Transport,Jean-David Benamou,2024,arXiv,,withdrawn: no
+BenamouChazareixLoeper2024,arXiv:2406.11537,matches (arXiv record),"From entropic transport to martingale transport, and applications to model calibration",Jean-David Benamou,2024,arXiv,,withdrawn: no
+Bjork1997,10.1007/s007800050020,matches,Towards a general theory of bond markets,Tomas Björk,1997,Finance and Stochastics,1(2):141-174,
+BouchardNutz2015,10.1214/14-aap1011,matches,Arbitrage and duality in nondominated discrete-time models,Bruno Bouchard,2015,The Annals of Applied Probability,25(2):823-859,
+BreedenLitzenberger1978,10.1086/296025,matches,Prices of State-Contingent Claims Implicit in Option Prices,Douglas T. Breeden,1978,The Journal of Business,51(4):621,
+BrittenJonesNeuberger2000,10.1111/0022-1082.00228,matches,"Option Prices, Implied Price Processes, and Stochastic Volatility",Mark Britten‐Jones,2000,The Journal of Finance,55(2):839-866,
+BrodyHughstonMacrina2008,10.1142/S0219024908004749,matches,INFORMATION-BASED ASSET PRICING,DORJE C. BRODY,2008,International Journal of Theoretical and Applied Finance,11(01):107-142,
+BrunickShreve2013,10.1214/12-aap881,matches,Mimicking an Itô process by a solution of a stochastic differential equation,Gerard Brunick,2013,The Annals of Applied Probability,23(4):1584-1628,
+Buehler2006,10.1007/s00780-006-0008-2,matches,Consistent Variance Curve Models,Hans Buehler,2006,Finance and Stochastics,10(2):178-203,
+BuehlerMPW2021,arXiv:2103.11948,matches (arXiv record),Deep Hedging: Learning Risk-Neutral Implied Volatility Dynamics,Hans Buehler,2021,arXiv,,withdrawn: no
+BuehlerMPW2022,arXiv:2111.07844,matches (arXiv record),Deep Hedging: Learning to Remove the Drift under Trading Frictions with Minimal Equivalent Near-Martingale Measures,Hans Buehler,2021,arXiv,,withdrawn: no
+Burzoni2019,10.1287/moor.2018.0956,matches,Pointwise Arbitrage Pricing Theory in Discrete Time,Matteo Burzoni,2019,Mathematics of Operations Research,44(3):1034-1057,
+Carmona2007,10.1007/978-3-540-73327-0_1,matches,"HJM: A Unified Approach to Dynamic Models for Fixed Income, Credit and Equity Markets",René A. Carmona,2007,Lecture Notes in Mathematics,():1-50,
+CarmonaMaNadtochiy2017,10.1137/15m1015510,matches,Simulation of Implied Volatility Surfaces via Tangent Lévy Models,Rene Carmona,2017,SIAM Journal on Financial Mathematics,8(1):171-213,
+CarmonaNadtochiy2009,10.1007/s00780-008-0078-4,matches,Local volatility dynamic models,René Carmona,2009,Finance and Stochastics,13(1):1-48,
+CarmonaNadtochiy2012,10.1007/s00780-011-0158-8,matches,Tangent Lévy market models,René Carmona,2012,Finance and Stochastics,16(1):63-104,
+CarrMadan2005,10.1016/j.frl.2005.04.005,matches,A note on sufficient conditions for no arbitrage,Peter Carr,2005,Finance Research Letters,2(3):125-130,
+CohenReisingerWang2023,10.1080/1350486x.2023.2257217,matches,Arbitrage-Free Neural-SDE Market Models,Samuel N. Cohen,2023,Applied Mathematical Finance,30(1):1-46,
+ContDaFonseca2002,10.1088/1469-7688/2/1/304,matches,Dynamics of implied volatility surfaces,Rama Cont,2002,Quantitative Finance,2(1):45-60,
+ContVuletic2023,10.1080/1350486x.2023.2277960,matches,Simulation of Arbitrage-Free Implied Volatility Surfaces,Rama Cont,2023,Applied Mathematical Finance,30(2):94-121,
+CoxKallblad2017,10.1137/16m1087527,matches,Model-Independent Bounds for Asian Options: A Dynamic Programming Approach,Alexander M. G. Cox,2017,SIAM Journal on Control and Optimization,55(6):3409-3436,
+Csiszar1975,10.1214/aop/1176996454,matches,$I$-Divergence Geometry of Probability Distributions and Minimization Problems,I. Csiszar,1975,The Annals of Probability,3(1):146-158,
+DMW1990,10.1080/17442509008833613,matches,Equivalent martingale measures and no-arbitrage in stochastic securities market models,Robert C. Dalang,1990,Stochastics and Stochastic Reports,29(2):185-201,
+DYSANOS2026,arXiv:2608.12587,matches (arXiv record),DYSANOS Generative Dynamic Smooth Arbitrage-free Non-parametric Option Surfaces,Hans Buehler,2026,arXiv,,withdrawn: no
+DavisHobson2007,10.1111/j.1467-9965.2007.00291.x,matches,THE RANGE OF TRADED OPTION PRICES,Mark H. A. Davis,2007,Mathematical Finance,17(1):1-14,
+DeMarchHenryLabordere2019,arXiv:1902.04456,matches (arXiv record),Building arbitrage-free implied volatility: Sinkhorn's algorithm and variants,Hadrien De March,2019,arXiv,,withdrawn: no
+DelbaenSchachermayer1994,10.1007/BF01450498,matches,A general version of the fundamental theorem of asset pricing,Freddy Delbaen,1994,Mathematische Annalen,300(1):463-520,
+DermanKani1998,10.1142/s0219024998000059,matches,Stochastic Implied Trees: Arbitrage Pricing with Stochastic Term and Strike Structure of Volatility,Emanuel Derman,1998,International Journal of Theoretical and Applied Finance,01(01):61-110,
+DermanKaniChriss1996,10.3905/jod.1996.407952,matches,Implied Trinomial Tress of the Volatility Smile,Emanuel Derman,1996,The Journal of Derivatives,3(4):7-22,
+Dupire1994,,unverified (no DOI),Pricing with a smile,Bruno Dupire,1994,Risk,7(1):18-20,no registry record
+FollmerSchied2011,10.1515/9783110218053,matches,Stochastic Finance,Hans Föllmer,2011,,():,
+GHLT2014,10.1214/13-aap925,matches,"A stochastic control approach to no-arbitrage bounds given marginals, with an application to lookback options",A. Galichon,2014,The Annals of Applied Probability,24(1):312-336,
+Gordan1873,10.1007/bf01442864,matches,Ueber die Auflösung linearer Gleichungen mit reellen Coefficienten,P. Gordan,1873,Mathematische Annalen,6(1):23-28,
+GuoLoeperWang2022,10.1111/mafi.12335,matches,Calibration of local‐stochastic volatility models by optimal transport,Ivan Guo,2022,Mathematical Finance,32(1):46-77,
+Guyon2024,10.1007/s00780-023-00524-y,matches,Dispersion-constrained martingale Schrödinger problems and the exact joint S&amp;P 500/VIX smile calibration puzzle,Julien Guyon,2024,Finance and Stochastics,28(1):27-79,
+Gyongy1986,10.1007/bf00699039,matches,Mimicking the one-dimensional marginal distributions of processes having an ito differential,I. Gyöngy,1986,Probability Theory and Related Fields,71(4):501-516,
+HJM1990,10.2307/2331009,matches,Bond Pricing and the Term Structure of Interest Rates: A Discrete Time Approximation,David Heath,1990,The Journal of Financial and Quantitative Analysis,25(4):419,
+HJM1992,10.2307/2951677,matches,Bond Pricing and the Term Structure of Interest Rates: A New Methodology for Contingent Claims Valuation,David Heath,1992,Econometrica,60(1):77,
+Harms2018,10.1111/mafi.12159,matches,Consistent recalibration of yield curve models,Philipp Harms,2018,Mathematical Finance,28(3):757-799,
+HarrisonKreps1979,10.1016/0022-0531(79)90043-7,matches,Martingales and arbitrage in multiperiod securities markets,J.Michael Harrison,1979,Journal of Economic Theory,20(3):381-408,
+HarrisonPliska1981,10.1016/0304-4149(81)90026-0,matches,Martingales and stochastic integrals in the theory of continuous trading,J.Michael Harrison,1981,Stochastic Processes and their Applications,11(3):215-260,
+HenryLabordere2019,arXiv:1904.04554,matches (arXiv record),From (Martingale) Schrodinger bridges to a new class of Stochastic Volatility Models,Pierre Henry-Labordere,2019,arXiv,,withdrawn: no
+HerrmannMuhleKarbe2017,10.1007/s00780-017-0342-6,matches,"Model uncertainty, recalibration, and the emergence of delta–vega hedging",Sebastian Herrmann,2017,Finance and Stochastics,21(4):873-930,
+HuangfuHall2018,10.1007/s12532-017-0130-5,matches,Parallelizing the dual revised simplex method,Q. Huangfu,2018,Mathematical Programming Computation,10(1):119-142,
+HuesmannTrevisan2019,10.3150/18-bej1069,matches,A Benamou–Brenier formulation of martingale optimal transport,Martin Huesmann,2019,Bernoulli,25(4A):2729-2757,
+JacodProtter2010,10.1007/s00780-009-0109-9,matches,Risk-neutral compatibility with option prices,Jean Jacod,2010,Finance and Stochastics,14(2):285-315,
+KallsenKruhner2015,10.1007/s00780-015-0263-1,matches,On a Heath–Jarrow–Morton approach for stock options,Jan Kallsen,2015,Finance and Stochastics,19(3):583-615,
+Kellerer1972,10.1007/bf01432281,matches,Markov-Komposition und eine Anwendung auf Martingale,Hans G. Kellerer,1972,Mathematische Annalen,198(3):99-122,
+PeyreCuturi2019,10.1561/2200000073,matches,Computational Optimal Transport with Applications to Data Sciences,Gabriel Peyré,2019,Foundations and Trends® in Machine Learning,11(5-6):355-607,
+RichterTeichmann2017,10.1137/15m1007434,matches,Discrete Time Term Structure Theory and Consistent Recalibration Models,Anja Richter,2017,SIAM Journal on Financial Mathematics,8(1):504-531,
+Rubinstein1994,10.1111/j.1540-6261.1994.tb00079.x,matches,Implied Binomial Trees,MARK RUBINSTEIN,1994,The Journal of Finance,49(3):771-818,
+SANOS2026,arXiv:2601.11209,matches (arXiv record),SANOS Smooth strictly Arbitrage-free Non-parametric Option Surfaces,Hans Buehler,2026,arXiv,,withdrawn: no
+Schonbucher1999,10.1098/rsta.1999.0418,matches,A market model for stochastic implied volatility,Philipp J. Schönbucher,1999,"Philosophical Transactions of the Royal Society of London. Series A: Mathematical, Physical and Engineering Sciences",357(1758):2071-2092,
+SchweizerWissel2008a,10.1111/j.1467-9965.2007.00323.x,matches,TERM STRUCTURES OF IMPLIED VOLATILITIES: ABSENCE OF ARBITRAGE AND EXISTENCE RESULTS,Martin Schweizer,2008,Mathematical Finance,18(1):77-114,
+SchweizerWissel2008b,10.1007/s00780-008-0068-6,matches,Arbitrage-free market models for option prices: the multi-strike case,Martin Schweizer,2008,Finance and Stochastics,12(4):469-505,
+Stiemke1915,10.1007/bf01458147,matches,�ber positive L�sungen homogener linearer Gleichungen,Erich Stiemke,1915,Mathematische Annalen,76(2-3):340-342,
+Strassen1965,10.1214/aoms/1177700153,matches,The Existence of Probability Measures with Given Marginals,V. Strassen,1965,The Annals of Mathematical Statistics,36(2):423-439,
+Strobl2001,10.1142/s0219024901001036,matches,ON THE CONSISTENCY OF THE DETERMINISTIC LOCAL VOLATILITY FUNCTION MODEL ('IMPLIED TREE'),KARL STROBL,2001,International Journal of Theoretical and Applied Finance,04(03):545-565,
+Virtanen2020,10.1038/s41592-019-0686-2,matches,SciPy 1.0: fundamental algorithms for scientific computing in Python,Pauli Virtanen,2020,Nature Methods,17(3):261-272,notice listed: correction 10.1038/s41592-020-0772-5
+Wiese2021,arXiv:2112.06823,matches (arXiv record),Multi-Asset Spot and Option Market Simulation,Magnus Wiese,2021,arXiv,,withdrawn: no

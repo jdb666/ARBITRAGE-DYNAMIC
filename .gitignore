@@ -1,0 +1,15 @@
+# LaTeX build products
+*.aux
+*.bbl
+*.blg
+*.log
+*.out
+*.toc
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+*.xdv
+paper/main.pdf
+# Python
+__pycache__/
+*.pyc

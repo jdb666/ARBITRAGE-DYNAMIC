@@ -1,0 +1,81 @@
+\section{Règle de recalibration inconnue : version robuste}
+\label{sec:robuste}
+
+Cette section donne un sens précis à l'énoncé du notebook et le démontre. L'agent ne connaît
+pas la règle de recalibration : toute cotation qui satisfait l'AOA statique est pour lui un
+scénario possible.
+
+\subsection{Cadre robuste}
+
+\begin{definition}[Scénarios et arbitrage robustes]\label{def:robuste}
+Soit $\Pt_0\in\Me(r)$. Un \emph{scénario} est un couple $(\omega,R_{1:N-1})$ formé d'un
+chemin $\omega\in\Om$ et d'une suite de cotations $R_t\in\Me(\omega_{0:t})$,
+$1\le t\le N-1$. L'état d'information de la date $t$ est
+$h_t=(\omega_{0:t},R_{1:t})$. Une \emph{stratégie robuste} associe à tout état
+$h_t$ une position $\theta_t(h_t)\in\R^{\Om}$ ; son gain $G_\theta(\omega,R_{1:N-1})$ est
+défini par~\eqref{eq:gain} avec $\Pt_t=R_t$ pour $1\le t\le N-1$ et $\Pt_N=\delta_\omega$. Un
+\emph{arbitrage robuste} est une stratégie dont le gain est positif ou nul dans tous les
+scénarios et strictement positif dans au moins un scénario.
+\end{definition}
+
+L'ensemble des scénarios est infini : l'ensemble $\Me(v)$ est un ouvert non vide d'un
+espace affine. Aucune condition de mesurabilité n'est nécessaire, car la définition porte
+sur chaque scénario.
+
+\begin{theoreme}[Absence d'arbitrage robuste]\label{thm:robuste}
+Pour tout $\Pt_0\in\Me(r)$, il n'existe pas d'arbitrage robuste.
+\end{theoreme}
+
+\subsection{Idée de la preuve et rôle de la seconde cotation}
+
+Supposons qu'une stratégie $\theta$ ait un gain positif ou nul dans tous les scénarios et
+strictement positif dans un scénario $(\omega^*,R^*_{1:N-1})$. La preuve construit un modèle
+de recalibration fini, formé de scénarios, qui contient ce scénario et qui satisfait le
+critère~\eqref{eq:melange-local}. D'après le \cref{thm:principal}, ce modèle fini n'admet pas
+d'arbitrage ; or la restriction de $\theta$ à ce modèle en serait un. C'est une
+contradiction.
+
+Le modèle fini est construit le long du scénario choisi. Soit $t<N-1$ et $\nu$ la cotation
+courante conditionnée au nœud suivant $\omega^*_{0:t+1}$. Le scénario prescrit la cotation
+suivante $R^*=R^*_{t+1}$. En général $R^*\neq\nu$, et le critère exige que $\nu$ soit un
+mélange à poids strictement positifs des cotations suivantes possibles. On ajoute donc une
+seconde cotation possible
+\begin{equation}\label{eq:R2}
+R_2=\frac{\nu-\varepsilon R^*}{1-\varepsilon},\qquad
+0<\varepsilon<\min_{\omega\in\Om(\omega^*_{0:t+1})}\frac{\nu(\omega)}{R^*(\omega)} .
+\end{equation}
+Le choix de $\varepsilon$ rend $R_2$ strictement positive. Comme $\nu$ et $R^*$ ont une masse
+totale $1$ et satisfont les contraintes linéaires de martingale, $R_2$ les satisfait aussi :
+$R_2\in\Me(\omega^*_{0:t+1})$. On a alors $\nu=\varepsilon R^*+(1-\varepsilon)R_2$, qui est
+le mélange cherché. La seconde cotation $R_2$ est nécessaire parce qu'un mélange réduit à
+$R^*$ seul imposerait $\nu=R^*$. Sur les branches qui ne suivent pas le scénario, et après
+$R_2$, on prolonge par des recalibrations compatibles, qui satisfont le critère avec les poids
+de la cotation courante. La preuve complète est en \cref{app:preuves}.
+
+\begin{exemple}[Construction de la seconde cotation]\label{ex:R2}
+Reprenons la branche $S_1=s_0+1$ de l'\cref{ex:strategie} :
+$\nu=(\tfrac14,\tfrac12,\tfrac14)$ (paramètre $\tfrac14$) et $R^*=(\tfrac38,\tfrac14,\tfrac38)$
+(paramètre $\tfrac38$). La borne de~\eqref{eq:R2} vaut $\NumRobustEpsMax$. Pour
+$\varepsilon=\tfrac12$, la formule donne $R_2=2\nu-R^*$, de paramètre $\NumRobustRTwoAlpha$
+et de probabilité de pas nul $\NumRobustRTwoFlat$. On retrouve le cas « Mél. » de
+l'\cref{ex:strategie} : un agent qui juge possibles les deux cotations $R^*$ et $R_2$ ne peut
+pas exploiter $R^*$.
+\end{exemple}
+
+\subsection{Interprétation}
+
+Le \cref{thm:robuste} dit qu'aucune stratégie ne gagne dans tous les scénarios si l'agent
+n'exclut aucune cotation future. C'est le sens dans lequel l'énoncé du notebook est vrai. Trois
+conséquences en découlent.
+\begin{enumerate}[label=(\alph*)]
+\item Dans ce cadre, les seules contraintes sur les cotations sont statiques :
+  $\Pt_t\in\Me(s_{0:t})$ à chaque date. La calibration de chaque date peut être faite
+  indépendamment des autres.
+\item Le cadre robuste ne produit aucune dynamique des cotations : il n'attribue aucun poids
+  aux scénarios et ne relie pas les cotations de dates différentes. Il ne fournit donc pas de
+  prix pour des instruments écrits sur des prix futurs, comme l'instrument $Y$ de
+  l'\cref{ex:trois-valeurs}.
+\item Un agent qui croit en une règle particulière se place dans un modèle de recalibration
+  plus petit. Il peut y trouver un arbitrage (\cref{cor:deterministe}), mais cet arbitrage
+  dépend de sa croyance : il perd de l'argent dans les scénarios que sa règle exclut.
+\end{enumerate}

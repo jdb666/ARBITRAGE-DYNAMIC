@@ -1,0 +1,140 @@
+% !TEX program = xelatex
+\documentclass[11pt,a4paper]{article}
+
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\setdefaultlanguage{french}
+\setotherlanguage{english}
+\usepackage[a4paper,margin=2.6cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{thmtools}
+\usepackage{enumitem}
+\usepackage{booktabs,array,tabularx,longtable}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
+\usepackage{algorithm}
+\usepackage[noend]{algpseudocode}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[hidelinks]{hyperref}
+\usepackage[french,nameinlink]{cleveref}
+\usepackage{lineno}
+\usepackage{microtype}
+
+\linenumbers
+\setlength{\emergencystretch}{3em}
+
+% ---------------------------------------------------------------- theorems
+\declaretheorem[name=Théorème,numberwithin=section]{theoreme}
+\declaretheorem[name=Proposition,sibling=theoreme]{proposition}
+\declaretheorem[name=Lemme,sibling=theoreme]{lemme}
+\declaretheorem[name=Corollaire,sibling=theoreme]{corollaire}
+\declaretheorem[name=Définition,style=definition,sibling=theoreme]{definition}
+\declaretheorem[name=Hypothèse,style=definition,sibling=theoreme]{hypothese}
+\declaretheorem[name=Exemple,style=definition,sibling=theoreme]{exemple}
+\declaretheorem[name=Remarque,style=remark,sibling=theoreme]{remarque}
+\crefname{theoreme}{théorème}{théorèmes}
+\Crefname{theoreme}{Théorème}{Théorèmes}
+\crefname{proposition}{proposition}{propositions}
+\Crefname{proposition}{Proposition}{Propositions}
+\crefname{lemme}{lemme}{lemmes}
+\Crefname{lemme}{Lemme}{Lemmes}
+\crefname{corollaire}{corollaire}{corollaires}
+\Crefname{corollaire}{Corollaire}{Corollaires}
+\crefname{definition}{définition}{définitions}
+\Crefname{definition}{Définition}{Définitions}
+\crefname{hypothese}{hypothèse}{hypothèses}
+\Crefname{hypothese}{Hypothèse}{Hypothèses}
+\crefname{exemple}{exemple}{exemples}
+\Crefname{exemple}{Exemple}{Exemples}
+\crefname{remarque}{remarque}{remarques}
+\Crefname{remarque}{Remarque}{Remarques}
+\crefname{algorithm}{algorithme}{algorithmes}
+\Crefname{algorithm}{Algorithme}{Algorithmes}
+\crefname{appendix}{annexe}{annexes}
+\Crefname{appendix}{Annexe}{Annexes}
+
+% ---------------------------------------------------------------- algorithms (French keywords)
+\floatname{algorithm}{Algorithme}
+\renewcommand{\listalgorithmname}{Liste des algorithmes}
+\algrenewcommand\algorithmicrequire{\textbf{Entrées :}}
+\algrenewcommand\algorithmicensure{\textbf{Sorties :}}
+\algrenewcommand\algorithmicfor{\textbf{pour}}
+\algrenewcommand\algorithmicforall{\textbf{pour tout}}
+\algrenewcommand\algorithmicdo{\textbf{faire}}
+\algrenewcommand\algorithmicif{\textbf{si}}
+\algrenewcommand\algorithmicthen{\textbf{alors}}
+\algrenewcommand\algorithmicelse{\textbf{sinon}}
+\algrenewcommand\algorithmicreturn{\textbf{retourner}}
+\algrenewcommand\algorithmicfunction{\textbf{fonction}}
+\algrenewcommand\algorithmicwhile{\textbf{tant que}}
+
+% ---------------------------------------------------------------- notation
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Pt}{\tilde P}
+\newcommand{\Om}{\Omega}
+\newcommand{\Omh}{\hat\Omega}
+\newcommand{\omh}{\hat\omega}
+\newcommand{\Ec}{\mathcal{E}}
+\newcommand{\Mc}{\mathcal{M}}
+\newcommand{\Me}{\mathcal{M}^{\mathrm e}}
+\newcommand{\Gc}{\mathcal{G}}
+\newcommand{\Hc}{\mathcal{H}}
+\newcommand{\Cc}{\mathcal{C}}
+\newcommand{\Vi}{V^{\circ}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\succs}{\operatorname{succ}}
+\newcommand{\Callop}{\operatorname{Call}}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\aloc}{\alpha^{\mathrm{loc}}}
+\newcommand{\citenr}[1]{\citep{#1}$^{\dagger}$}
+\makeatletter
+\renewcommand*\l@subsection{\@dottedtocline{2}{1.5em}{2.9em}}
+\makeatother
+
+\input{verification-numbers.tex}
+
+\title{Recalibration des probabilités de prix sur un arbre trinomial\\
+et absence d'arbitrage dynamique}
+\author{Note de travail}
+\date{11 décembre 2026}
+
+\begin{document}
+\maketitle
+
+\input{sec00-resume}
+
+\tableofcontents
+
+\input{sec01-symboles}
+\input{sec02-introduction}
+\input{sec03-cadre}
+\input{sec04-statique}
+\input{sec05-recalibration}
+\input{sec06-theoreme}
+\input{sec07-exemples}
+\input{sec08-robuste}
+\input{sec09-rnd}
+\input{sec10-hjm}
+\input{sec11-calibration}
+\input{sec12-methodes}
+\input{sec13-experiences}
+\input{sec14-litterature}
+\input{sec15-conclusion}
+
+\begin{english}
+\renewcommand{\refname}{Références}
+\bibliographystyle{plainnat}
+\bibliography{refs}
+\end{english}
+
+\appendix
+\input{app-a-preuves}
+\input{app-b-vocabulaire}
+
+\end{document}

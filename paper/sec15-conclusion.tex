@@ -1,0 +1,39 @@
+\section{Conclusion et questions ouvertes}
+\label{sec:conclusion}
+
+\subsection{Réponse à l'énoncé du notebook}
+
+L'énoncé « une dynamique où les probabilités $\Pt_0,\dots,\Pt_{N-1}$ sont incompatibles ne
+génère pas d'opportunités d'arbitrage » dépend de ce que l'agent sait des cotations futures.
+\begin{itemize}
+\item Règle connue et déterministe, incompatible : l'énoncé est faux
+  (\cref{cor:deterministe}, cas « Dét. » de l'\cref{ex:strategie}).
+\item Règle connue et aléatoire : l'énoncé est vrai si et seulement si, en chaque état, la
+  cotation courante est un mélange à poids strictement positifs des cotations suivantes
+  possibles (\cref{thm:principal}) ; la moyenne des paramètres au premier nœud ne suffit pas
+  (\cref{ex:piege}).
+\item Règle inconnue, toute cotation de $\Me$ étant un scénario possible : l'énoncé est vrai
+  (\cref{thm:robuste}), et les seules contraintes sont statiques.
+\end{itemize}
+Les cotations observées le long d'une trajectoire ne permettent pas de trancher entre ces
+cas (\cref{prop:non-identifiable}).
+
+\subsection{Questions ouvertes}
+
+\begin{enumerate}[label=(\arabic*)]
+\item \emph{Limite continue.} Quand le tick tend vers $0$ et $N$ vers l'infini, le critère
+  devrait converger vers une condition sur des martingales à valeurs mesures à trajectoires
+  continues. La forme de cette limite et son lien avec les conditions de dérive des modèles
+  de marché d'options n'ont pas été étudiés ici.
+\item \emph{Taille des modèles.} Le nombre d'issues croît comme $3^N$ fois le nombre de
+  suites d'étiquettes. Le critère sur les RND (\cref{thm:rnd-dynamique}) réduit la dimension
+  des vecteurs testés de $3^{N-t}$ à $(N-t)^2$ ; une réduction markovienne de l'arbre
+  d'information reste à définir.
+\item \emph{Calibration jointe.} La formulation convexe~\eqref{eq:L1}--\eqref{eq:L3} et la
+  sélection entropique~\eqref{eq:entropie} n'ont été appliquées qu'à des exemples à un
+  paramètre libre. Leur mise en œuvre sur des données de marché demande un modèle des
+  alternatives ou des instruments écrits sur des prix futurs.
+\item \emph{Fourchettes de prix.} Avec des prix acheteur et vendeur, les égalités
+  $\pi_t=\E_{\Pt_t}$ deviennent des encadrements, et le critère de mélange devient un
+  problème d'existence avec contraintes d'inégalité. Ce cas n'a pas été traité.
+\end{enumerate}

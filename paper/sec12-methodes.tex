@@ -1,0 +1,199 @@
+\section{Méthodes numériques}
+\label{sec:methodes}
+
+Cette section décrit les procédures qui testent les critères. Elle ne donne pas de
+résultats ; ceux-ci sont à la \cref{sec:experiences}. Toutes les procédures sont des
+programmes linéaires sur des modèles finis.
+
+\subsection{Test de mélange}
+
+Le \cref{alg:melange} teste la condition~\eqref{eq:melange-local} en un état. Ses
+inconnues sont les poids $\lambda_j$ et une borne inférieure commune $\eta$ ; il maximise
+$\eta$. La condition est satisfaite si et seulement si l'optimum $\eta^\star$ est strictement
+positif. La borne $\lambda_{\max}$ rend le problème borné ; elle n'est jamais active, car la
+somme des poids vaut $1$.
+
+\begin{algorithm}[ht]
+\caption{\textsc{TestMélange}$(p;r_1,\dots,r_J)$}\label{alg:melange}
+\begin{algorithmic}[1]
+\Require vecteur cible $p\in\R^K$ ; vecteurs $r_1,\dots,r_J\in\R^K$ ; borne
+  $\lambda_{\max}=10$
+\Ensure statut, marge $\eta^\star$, poids $\lambda^\star$
+\State résoudre le programme linéaire
+  \[
+  \max_{\lambda\in\R^J,\ \eta\in\R}\ \eta\quad\text{s.c.}\quad
+  \sum_{j=1}^J\lambda_jr_j=p,\qquad \lambda_j-\eta\ge0\ (1\le j\le J),\qquad
+  |\lambda_j|,|\eta|\le\lambda_{\max}
+  \]
+\If{le programme est infaisable}
+  \State \Return (« aucune décomposition », ---, ---)
+\EndIf
+\State \Return (« décomposition », $\eta^\star$, $\lambda^\star$)
+\end{algorithmic}
+\end{algorithm}
+
+Le \cref{alg:global} applique ce test à tous les états d'un modèle de recalibration. Dans la
+version « chemins », les vecteurs sont les cotations $\Pt_t(h)\in\R^{\Om}$. Dans la version
+« RND », ce sont les vecteurs $(q_t(h)(T,x))_{T>t,\,x}$ du \cref{thm:rnd-dynamique}. Si le
+test réussit, la formule~\eqref{eq:Q-produit} construit $Q$.
+
+\begin{algorithm}[ht]
+\caption{\textsc{CritèreGlobal}$(\text{modèle},\text{version})$}\label{alg:global}
+\begin{algorithmic}[1]
+\Require modèle de recalibration $(\Hc_t,\succs,\Pt)$ ; version $\in\{$chemins, RND$\}$ ;
+  seuil $\tau=\NumTol$
+\Ensure verdict, marge minimale $\eta_{\min}$, probabilité $Q$
+\State $\eta_{\min}\gets+\infty$
+\For{$t=0,\dots,N-1$}
+  \ForAll{$h\in\Hc_t$}
+    \State $p\gets$ vecteur de $\Pt_t(h)$ selon la version ; $r_{h'}\gets$ vecteur de
+      $\Pt_{t+1}(h')$ pour $h'\in\succs(h)$
+    \State $(\text{statut},\eta,\lambda)\gets$ \textsc{TestMélange}$(p;(r_{h'})_{h'})$
+    \If{statut $=$ « aucune décomposition »}
+      \State \Return (« critère non satisfait », ---, ---)
+    \EndIf
+    \State $\eta_{\min}\gets\min(\eta_{\min},\eta)$ ; $w_h\gets\lambda$
+  \EndFor
+\EndFor
+\If{$\eta_{\min}\le\tau$}
+  \State \Return (« critère non satisfait », $\eta_{\min}$, ---)
+\EndIf
+\State $Q(\omh)\gets\prod_{t=0}^{N-1}w_{h_t(\omh)}(h_{t+1}(\omh))$ pour tout $\omh\in\Omh$
+\State \Return (« critère satisfait », $\eta_{\min}$, $Q$)
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{Recherche directe d'arbitrage}
+
+Le \cref{alg:arbitrage} cherche un arbitrage sans passer par le critère. Ses inconnues sont
+les positions $y$ dans les stratégies élémentaires : détenir une unité d'un instrument entre
+$t$ et $t+1$ dans un état $h$ donné. L'ensemble des gains atteignables est l'image de la
+matrice $M$ de ces gains élémentaires. Le programme maximise la somme des gains sous la
+contrainte $0\le My\le1$. Sa valeur $g^\star$ est strictement positive si et seulement s'il
+existe un arbitrage dynamique. Elle vaut $|\Omh|$ si et seulement si le gain constant égal à
+$1$ est atteignable avec $|y|\le y_{\max}$ ; il existe alors un gain strictement positif sur
+chaque issue. Ce second algorithme sert de contrôle indépendant du premier : il ne fait
+intervenir ni $Q$ ni les poids.
+
+\begin{algorithm}[ht]
+\caption{\textsc{RechercheArbitrage}$(\text{modèle},\text{instruments})$}\label{alg:arbitrage}
+\begin{algorithmic}[1]
+\Require modèle de recalibration ; instruments $\in\{$titres $\ind_\omega$, digitales
+  $D_{T,x}\}$ ; borne $y_{\max}=10^4$ ; seuil $\tau=\NumTol$
+\Ensure valeur $g^\star$, positions $y^\star$
+\State énumérer les issues $\omh_1,\dots,\omh_n$ de $\Omh$
+\For{$t=0,\dots,N-1$}
+  \ForAll{$h\in\Hc_t$}
+    \ForAll{instrument $k$ échangé en $h$ (titres $\ind_\omega$, $\omega\in\Om(v)$ ;
+      ou digitales $D_{T,x}$, $T>t$)}
+      \State colonne $g_{t,h,k}\in\R^n$ :
+        $g_{t,h,k}(\omh_i)=\pi_{t+1}(\omh_i,k)-\pi_t(h,k)$ si $h_t(\omh_i)=h$, et $0$ sinon
+    \EndFor
+  \EndFor
+\EndFor
+\State $M\gets$ matrice des colonnes $g_{t,h,k}$
+\State résoudre $\max_y\ \mathbf 1^\top My$ s.c. $0\le My\le\mathbf 1$,
+  $|y|\le y_{\max}$
+\State \Return $g^\star$, $y^\star$ \Comment{arbitrage si et seulement si $g^\star>\tau$}
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{Test statique sur les RND}
+
+Le \cref{alg:rnd} teste les conditions de la \cref{prop:rnd-statique} et calcule les
+paramètres locaux~\eqref{eq:dupire-discret}. Pour le contrôler, on résout aussi le programme
+linéaire direct : maximiser la plus petite masse d'un chemin sur les probabilités de chemins
+qui satisfont les contraintes de martingale et de marginales.
+
+\begin{algorithm}[ht]
+\caption{\textsc{TestStatiqueRND}$((q(T,\cdot))_{t\le T\le N})$}\label{alg:rnd}
+\begin{algorithmic}[1]
+\Require RND $q(T,\cdot)$ pour $t\le T\le N$ ; cours $s_t$ ; seuils $10^{-12}$ (masses) et
+  $10^{-10}$ (accroissements)
+\Ensure verdict, paramètres locaux $\aloc$
+\For{$T=t,\dots,N$}
+  \If{une condition~(a) ou~(b) de la \cref{prop:rnd-statique} échoue}
+    \State \Return (« échec », ---)
+  \EndIf
+\EndFor
+\For{$T=t,\dots,N-1$}
+  \For{$x=s_t-(T-t),\dots,s_t+(T-t)$}
+    \State $d\gets U(T+1,x)-U(T,x)$
+    \If{$d\le10^{-10}$ \textbf{ou} $d\ge q(T,x)-10^{-10}$}
+      \State \Return (« échec », ---)
+    \EndIf
+    \State $\aloc(T,x)\gets d/(2q(T,x))$
+  \EndFor
+\EndFor
+\State \Return (« succès », $\aloc$)
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{Construction robuste}
+
+Le \cref{alg:robuste} est l'étape élémentaire de la preuve du \cref{thm:robuste} : il
+complète une cotation future prescrite $R^*$ par une seconde cotation $R_2$ de sorte que la
+cotation conditionnelle courante $\nu$ soit leur mélange. Le minimum des rapports $\nu/R^*$
+est au plus $1$, car $\nu$ et $R^*$ sont deux probabilités sur le même ensemble ; donc
+$\varepsilon<1$.
+
+\begin{algorithm}[ht]
+\caption{\textsc{ConstructionRobuste}$(\nu,R^*)$}\label{alg:robuste}
+\begin{algorithmic}[1]
+\Require $\nu,R^*\in\Me(v')$ ; fraction $\kappa\in\left]0,1\right[$ (ici $\kappa=\tfrac12$)
+\Ensure $\varepsilon$, $R_2\in\Me(v')$ avec $\nu=\varepsilon R^*+(1-\varepsilon)R_2$
+\State $\varepsilon\gets\kappa\,\min_{\omega\in\Om(v')}\nu(\omega)/R^*(\omega)$
+\State $R_2\gets(\nu-\varepsilon R^*)/(1-\varepsilon)$
+\State \Return $\varepsilon$, $R_2$
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{Modèles aléatoires}
+
+Les comparaisons de la \cref{sec:experiences} utilisent des modèles aléatoires produits par
+le \cref{alg:aleatoire}. La construction « barycentrique » satisfait le critère par
+construction ; la « perturbation » remplace une cotation par une cotation tirée au hasard,
+ce qui casse en général le critère.
+
+\begin{algorithm}[ht]
+\caption{\textsc{ModèleAléatoire}$(N,\text{type})$}\label{alg:aleatoire}
+\begin{algorithmic}[1]
+\Require horizon $N\in\{2,3\}$ ; type $\in\{$barycentrique, perturbé$\}$ ; générateur
+  pseudo-aléatoire de graine $\NumSeed$
+\Ensure modèle de recalibration
+\For{$t=0,\dots,N-2$}
+  \ForAll{$h\in\Hc_t$ et $e\in\Ec$}
+    \State tirer le nombre d'étiquettes $J$ uniformément dans $\{1,2,3\}$ ; créer
+      $J$ successeurs dans $\succs_e(h)$
+  \EndFor
+\EndFor
+\ForAll{$h=(v,c)\in\Hc_{N-1}$}
+  \State $\Pt_{N-1}(h)\gets$ cotation de $\Me(v)$ de paramètres
+    $\alpha(z)\sim\mathcal U[0{,}05;0{,}45]$ indépendants
+\EndFor
+\For{$t=N-2,\dots,0$}
+  \ForAll{$h\in\Hc_t$}
+    \State tirer $a\sim\mathcal U[0{,}05;0{,}45]$ ; poids de pas $(a,1-2a,a)$ pour
+      $e=+1,0,-1$
+    \State pour chaque $e$, répartir le poids du pas entre les successeurs de
+      $\succs_e(h)$ proportionnellement à des tirages $\mathcal U[0{,}2;1]$
+    \State $\Pt_t(h)\gets\sum_{h'}w_h(h')\,\Pt_{t+1}(h')$
+  \EndFor
+\EndFor
+\If{type $=$ perturbé}
+  \State choisir uniformément un état $h\in\Hc_t$, $t\le N-2$, et remplacer $\Pt_t(h)$ par
+    une cotation de $\Me$ de paramètres $\mathcal U[0{,}05;0{,}45]$ indépendants
+\EndIf
+\State \Return le modèle
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{Mise en œuvre}
+
+Le script \texttt{verification.py} est écrit en Python. Les exemples sont calculés en
+arithmétique rationnelle exacte (module \texttt{fractions}), et les égalités annoncées sont
+vérifiées par des assertions. Les programmes linéaires sont résolus par la fonction
+\texttt{linprog} de SciPy~\cite{Virtanen2020} avec le solveur HiGHS~\cite{HuangfuHall2018}
+(option \texttt{method="highs"}, qui choisit entre simplexe dual et points intérieurs). Le
+seuil de décision est $\tau=\NumTol$. Tous les nombres cités dans ce document sont écrits par
+le script dans un fichier de macros \LaTeX{} ; aucun n'est recopié à la main.

@@ -1,0 +1,176 @@
+\section{Traduction en densités risque-neutres}
+\label{sec:rnd}
+
+Les marchés cotent en pratique des calls et des puts de maturité et de prix d'exercice
+donnés, et non des payoffs dépendant du chemin. Cette section exprime les conditions
+statiques et dynamiques au moyen des lois marginales cotées, appelées densités
+risque-neutres (RND). Elle montre aussi ce que les marginales ne déterminent pas.
+
+\subsection{Densités risque-neutres, calls et fonction potentielle}
+
+\begin{definition}[RND cotée]\label{def:rnd}
+Soit $t\le N$ et $\Pt_t\in\Me(s_{0:t})$ la cotation de la date $t$. Pour $T\in\{t,\dots,N\}$
+et $x\in\Z$, la \emph{densité risque-neutre} cotée en $t$ pour la maturité $T$ est
+\[
+q_t(T,x)=\Pt_t(S_T=x)=\pi_t\bigl(D_{T,x}\bigr),\qquad D_{T,x}=\ind\{S_T=x\}.
+\]
+Le prix en $t$ du call de maturité $T$ et de prix d'exercice $K\in\Z$ est
+$\Callop_t(T,K)=\E_{\Pt_t}[(S_T-K)^+]$. La \emph{fonction potentielle} est
+\begin{equation}\label{eq:potentiel}
+U_t(T,x)=\sum_{y\in\Z}q_t(T,y)\,|y-x|=\E_{\Pt_t}\bigl|S_T-x\bigr| .
+\end{equation}
+\end{definition}
+
+La date de cotation $t$ et la maturité $T$ sont deux variables distinctes. À maturité,
+$q_t(t,\cdot)=\delta_{s_t}$, car le cours $s_t$ est observé. D'après~\eqref{eq:papillon}, la
+RND est le papillon des calls (formule de Breeden--Litzenberger
+discrète~\citenr{BreedenLitzenberger1978}) :
+\begin{equation}\label{eq:breeden}
+q_t(T,K)=\Callop_t(T,K-1)-2\Callop_t(T,K)+\Callop_t(T,K+1).
+\end{equation}
+L'identité $|y-x|=2(y-x)^+-(y-x)$ et la propriété $\E_{\Pt_t}[S_T]=s_t$ donnent
+\begin{equation}\label{eq:potentiel-call}
+U_t(T,x)=2\Callop_t(T,x)-(s_t-x),\qquad
+U_t(T+1,x)-U_t(T,x)=2\bigl(\Callop_t(T+1,x)-\Callop_t(T,x)\bigr).
+\end{equation}
+L'accroissement de $U_t$ en $T$ est donc le double du prix d'un calendar spread.
+
+Pour $T<N$, on note $m_t(T,x)=\Pt_t(S_T=x,\ S_{T+1}=x+1)$ la masse qui monte depuis le niveau
+$x$ entre $T$ et $T+1$. Par la propriété de martingale, c'est aussi la masse qui descend. En
+termes de nœuds,
+\begin{equation}\label{eq:m-noeuds}
+m_t(T,x)=\sum_{w\in V_T,\ w\succeq s_{0:t},\ w_T=x}\rho_{\Pt_t}(w)\,\alpha_{\Pt_t}(w).
+\end{equation}
+
+\subsection{Conditions statiques sur les RND d'une date}
+
+\begin{proposition}[RND d'une cotation sans arbitrage statique]\label{prop:rnd-statique}
+Soit $t<N$, $v=s_{0:t}$ et des probabilités $q(T,\cdot)$ sur $\Z$, $t\le T\le N$, avec
+$q(t,\cdot)=\delta_{s_t}$. On note $U(T,x)=\sum_y q(T,y)|y-x|$. Il existe $P\in\Me(v)$ dont
+les marginales sont $P(S_T=\cdot)=q(T,\cdot)$ pour $t\le T\le N$ si et seulement si, pour tout
+$T\in\{t,\dots,N\}$ :
+\begin{enumerate}[label=(\alph*)]
+\item $q(T,x)>0$ si $|x-s_t|\le T-t$ et $q(T,x)=0$ sinon ;
+\item $\sum_x x\,q(T,x)=s_t$ ;
+\item si $T<N$, alors pour tout $x$ tel que $|x-s_t|\le T-t$,
+  \begin{equation}\label{eq:potentiel-encadrement}
+  0<U(T+1,x)-U(T,x)<q(T,x).
+  \end{equation}
+\end{enumerate}
+Dans ce cas, pour toute telle $P$, $m_P(T,x)=\tfrac12\bigl(U(T+1,x)-U(T,x)\bigr)$, et la
+probabilité markovienne de paramètres
+\begin{equation}\label{eq:dupire-discret}
+\aloc(T,x)=\frac{U(T+1,x)-U(T,x)}{2\,q(T,x)}
+=\frac{\Callop(T+1,x)-\Callop(T,x)}{\Callop(T,x-1)-2\Callop(T,x)+\Callop(T,x+1)}
+\end{equation}
+(c'est-à-dire $\alpha(w)=\aloc(T,w_T)$ pour $w\in V_T$) est l'une d'elles. De plus
+$\aloc(T,x)=\E_P\bigl[\alpha_P(S_{0:T})\mid S_T=x\bigr]$ pour toute telle $P$.
+\end{proposition}
+
+La preuve est en \cref{app:preuves}. Elle repose sur l'équation de bilan
+$q(T+1,\cdot)-q(T,\cdot)=\Delta m(T,\cdot)$, où $\Delta f(x)=f(x-1)-2f(x)+f(x+1)$, et sur
+l'inversion de $\Delta$ par le noyau $\tfrac12|y-x|$.
+
+Les deux inégalités de~\eqref{eq:potentiel-encadrement} ont des rôles distincts. La borne
+inférieure, avec $\ge$ au lieu de $>$, est l'ordre convexe $q(T,\cdot)\le_{\mathrm{cx}}
+q(T+1,\cdot)$, car $U(T+1,\cdot)\ge U(T,\cdot)$ partout caractérise l'ordre convexe de deux
+lois de même moyenne. La borne supérieure exprime que le cours bouge d'au plus un tick : la
+variance d'un pas depuis le niveau $x$ vaut $2\aloc(T,x)$, qui doit rester inférieure à
+$1$. Les inégalités strictes expriment que $P$ charge chaque chemin : un paramètre ne vaut ni
+$0$ ni $\tfrac12$. Les \cref{ex:alpha-demi,ex:calendar} violent respectivement la borne
+supérieure et la borne inférieure.
+
+La formule~\eqref{eq:dupire-discret} est une version discrète de la formule de
+Dupire~\citenr{Dupire1994} : avec des taux nuls, la variance locale par unité de temps est le
+rapport du calendar spread au papillon. Pour une cotation dont les paramètres dépendent du
+chemin, les RND ne donnent que la moyenne conditionnelle $\aloc(T,x)$ des paramètres au
+niveau $x$ ; c'est l'analogue discret de la projection markovienne de
+Gyöngy~\citenr{Gyongy1986}.
+
+\subsection{Ce que les RND déterminent}
+
+Les RND d'une cotation $\Pt_t\in\Me(s_{0:t})$ se résument aux nombres $m_t(T,x)$ pour
+$t\le T<N$ et $|x-s_t|\le T-t$. Il y en a $\sum_{j=0}^{N-t-1}(2j+1)=(N-t)^2$. La cotation a
+$(3^{N-t}-1)/2$ paramètres (\cref{lem:alpha}). Les deux nombres sont égaux pour $N-t\le2$
+($1=1$ et $4=4$) et différents dès $N-t=3$ ($9<13$). Pour $N-t\le2$, les RND déterminent la
+cotation ; pour $N-t\ge3$, elles ne la déterminent pas.
+
+Le prix d'un payoff $f(S_T)$ est $\sum_x q_t(T,x)f(x)$ : les RND suffisent. Le prix d'un
+payoff dépendant du chemin demande la cotation $\Pt_t$ elle-même. Si seules les RND sont
+connues, ce prix est seulement encadré par les valeurs extrêmes de $\E_P[H]$ sur les
+$P\in\Mc(s_{0:t})$ qui ont ces marginales. Ce sont deux programmes linéaires : c'est le
+problème de transport optimal martingale~\citenr{BHLP2013,GHLT2014} sur l'arbre.
+
+\subsection{Condition dynamique sur les RND}
+
+Supposons maintenant que les seuls instruments échangés soient les digitales $D_{T,x}$,
+$1\le T\le N$, $x\in\Z$ (de façon équivalente, les calls, par~\eqref{eq:breeden}). Le
+sous-jacent est inclus, car $S_T=\sum_x x\,D_{T,x}$. Les stratégies et l'arbitrage dynamique
+sont définis comme à la \cref{def:arbitrage-dynamique}, avec ces instruments à la place des
+titres $\ind_\omega$.
+
+\begin{theoreme}[Critère dynamique sur les RND]\label{thm:rnd-dynamique}
+Dans un modèle de recalibration où seules les digitales $D_{T,x}$ sont échangées, les
+assertions suivantes sont équivalentes.
+\begin{enumerate}[label=(\roman*)]
+\item Il n'existe pas d'arbitrage dynamique.
+\item Il existe une probabilité $Q$ sur $\Omh$, qui charge chaque issue, telle que
+  \begin{equation}\label{eq:rnd-mvm}
+  q_t(T,\cdot)=Q\bigl(S_T\in\cdot\mid\Gc_t\bigr)\qquad\text{pour tous } t\le T\le N.
+  \end{equation}
+\item Pour tout $t<N$ et tout $h\in\Hc_t$, il existe des poids $w_h(h')>0$ tels que
+  $q_t(h)(T,x)=\sum_{h'\in\succs(h)}w_h(h')\,q_{t+1}(h')(T,x)$ pour tous $T>t$ et $x\in\Z$.
+\end{enumerate}
+\end{theoreme}
+
+La preuve est celle du \cref{thm:principal}, avec le vecteur des prix
+$(q_t(T,x))_{T>t,\,x}$ à la place de $\Pt_t$. La même probabilité $Q$ sert pour toutes les
+maturités. Les familles de RND de deux dates $t<t'$ ne sont donc pas indépendantes :
+$q_t(T,\cdot)=\E_Q[q_{t'}(T,\cdot)\mid\Gc_t]$ pour tout $T\ge t'$. Le critère sur les chemins
+(\cref{thm:principal}) implique le critère sur les RND, par image de~\eqref{eq:mvm} par
+l'application $S\mapsto S_T$. La réciproque est fausse.
+
+\begin{exemple}[Chemins et marginales]\label{ex:marginales}
+Soit $N=3$ et $a=\tfrac14$. Les nœuds $z_1=(s_0,s_0+1,s_0+1)$ et $z_2=(s_0,s_0,s_0+1)$ ont le
+même cours $s_0+1$ et la même masse $\NumExSevenMass$ sous la cotation de paramètres
+$\alpha\equiv a$. Soit $\Pt_0^{\mathrm{mod}}$ la cotation de paramètres $\alpha\equiv a$, sauf
+$\alpha(z_1)=\NumExSevenAlphaUZero$ et $\alpha(z_2)=\NumExSevenAlphaMPlus$. D'après
+\eqref{eq:m-noeuds}, la masse $m_0(2,s_0+1)$ ne change pas ; les marginales de
+$\Pt_0^{\mathrm{mod}}$ sont donc celles de la cotation $\alpha\equiv a$. À la date $1$, la
+cotation sur la branche $S_1=s_0+1$ est l'une des deux probabilités de $\Me(u)$ de paramètre
+$\tfrac18$ ou $\tfrac38$ au nœud $u$ et $\tfrac14$ ailleurs ; sur les deux autres branches,
+c'est la probabilité conditionnelle de la cotation $\alpha\equiv a$.
+
+Avec la cotation de départ $\alpha\equiv a$, les deux critères sont satisfaits. Avec
+$\Pt_0^{\mathrm{mod}}$, le critère sur les chemins échoue : sur la branche $S_1=s_0$, la
+recalibration est déterministe et donne $\alpha(z_2)=\tfrac14\neq\NumExSevenAlphaMPlus$
+(\cref{cor:deterministe}). Le critère sur les RND reste satisfait, car les RND de
+$\Pt_0^{\mathrm{mod}}$ et les cotations de la date $1$ sont les mêmes que dans le cas
+précédent. Le \cref{tab:marginales} donne les résultats des tests. L'arbitrage utilise un
+payoff dépendant du chemin, par exemple $\ind\{S_{0:3}=(s_0,s_0,s_0+1,s_0+2)\}$, qui n'est pas
+une fonction de $S_3$.
+\end{exemple}
+
+\begin{table}[t]
+\centering
+\caption{\Cref{ex:marginales} ($N=3$, $|\Omh|=\NumExSevenOrigOutcomes$). Marges $\eta^\star$
+et valeurs $g^\star$ des tests sur les chemins (titres $\ind_\omega$) et sur les RND
+(digitales $D_{T,x}$) ; « --- » : aucune décomposition.}
+\label{tab:marginales}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Cotation de départ & $\eta^\star$ chemins & $g^\star$ chemins & $\eta^\star$ RND &
+$g^\star$ digitales \\
+\midrule
+$\alpha\equiv a$ & $\NumExSevenOrigPathEta$ & $\NumExSevenOrigPathValue$ &
+  $\NumExSevenOrigRndEta$ & $\NumExSevenOrigVanValue$ \\
+$\Pt_0^{\mathrm{mod}}$ & $\NumExSevenModPathEta$ & $\NumExSevenModPathValue$ &
+  $\NumExSevenModRndEta$ & $\NumExSevenModVanValue$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+L'\cref{ex:piege}, en revanche, est détecté par les RND : les trois payoffs $H$, $H'$, $D$
+sont des digitales. En termes de RND, $q_0(3,s_0+3)=\NumExSixRndToday$, alors que la moyenne
+sous $Q$ de $q_1(3,s_0+3)$, avec les poids imposés par~\eqref{eq:barycentre}, vaut
+$Q(S_1=s_0+1)\,\E[b^2]=\NumExSixRndMean$.

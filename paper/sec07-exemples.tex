@@ -1,0 +1,220 @@
+\section{Exemples de recalibration incompatible}
+\label{sec:exemples}
+
+Les exemples de cette section appliquent le \cref{thm:principal} à des modèles où la
+cotation de départ a tous ses paramètres égaux. Ils montrent un arbitrage pour une règle
+déterministe, l'absence d'arbitrage pour une règle aléatoire bien choisie, la non-unicité de
+$Q$, et l'insuffisance de la moyenne au premier nœud. Tous les nombres sont recalculés en
+arithmétique exacte par le script décrit en \cref{sec:experiences}. Dans cette section,
+$u=(s_0,s_0+1)$ et l'on note $R^{b}$ la probabilité de $\Me(u)$ dont tous les paramètres
+valent $b$.
+
+\subsection{Une stratégie à coût nul pour \texorpdfstring{$N=2$}{N=2}}
+
+\begin{exemple}[Stratégie à deux payoffs]\label{ex:strategie}
+Soit $N=2$ et $\Pt_0$ la cotation de paramètres $\alpha\equiv\NumExThreeAlpha$. Considérons
+le modèle de l'\cref{ex:modele-un-noeud} : sur la branche $S_1=s_0+1$, le paramètre coté en
+$1$ au nœud $u$ prend une valeur $\alpha_1(u)\in\mathcal A$ ; sur les deux autres branches,
+la recalibration est compatible. Soient les payoffs
+\[
+H_{++}=\ind\{S_1=s_0+1,\ S_2=s_0+2\},\qquad D=\ind\{S_1=s_0+1\}.
+\]
+Leurs prix en $0$ sont $\pi_0(H_{++})=\alpha_0(r)\,\alpha_0(u)=\NumExThreePriceUU$ et
+$\pi_0(D)=\alpha_0(r)=\NumExThreePriceDigital$.
+
+\emph{Stratégie.} À la date $0$, acheter une unité de $H_{++}$ et vendre $\alpha_0(u)$
+unités de $D$. Le coût est
+$\NumExThreePriceUU-\NumExThreeAlpha\times\NumExThreePriceDigital=\NumExThreeCost$. À la date
+$1$, revendre le portefeuille. Si $S_1=s_0+1$, la cotation de la date $1$ donne
+$\pi_1(H_{++})=\alpha_1(u)$ et $\pi_1(D)=1$ ; le portefeuille vaut $\alpha_1(u)-\alpha_0(u)$.
+Sinon, les deux payoffs valent $0$. Le gain final est
+\begin{equation}\label{eq:gain-strategie}
+G=\bigl(\alpha_1(u)-\alpha_0(u)\bigr)\,\ind\{S_1=s_0+1\}.
+\end{equation}
+
+\emph{Quatre règles.} Le \cref{tab:strategie} donne, pour quatre ensembles $\mathcal A$, les
+valeurs du gain~\eqref{eq:gain-strategie}, le résultat du test de mélange et celui de la
+recherche directe d'arbitrage (\cref{sec:methodes}).
+\begin{itemize}
+\item \emph{Dét.} ($\mathcal A=\{\tfrac38\}$, règle déterministe incompatible) : le gain
+  vaut $\tfrac18$ sur la branche $S_1=s_0+1$ et $0$ ailleurs ; c'est un arbitrage, conformément
+  au \cref{cor:deterministe}.
+\item \emph{Mél.} ($\mathcal A=\{\tfrac18,\tfrac38\}$) : le gain vaut $-\tfrac18$ ou
+  $+\tfrac18$ ; cette stratégie n'est pas un arbitrage. Le critère est satisfait avec les
+  poids $w(u,\tfrac18)=\NumExThreeWeightLow$, $w(u,\tfrac38)=\NumExThreeWeightHigh$,
+  $w(r0)=\NumExThreeWeightMid$, $w(r{-})=\NumExThreeWeightDown$ (\cref{fig:info}).
+  En effet $W(u)=\Pt_0(S_1=s_0+1)=\tfrac14$ d'après~\eqref{eq:loi-pas}, et
+  \[
+  \Pt_0(\,\cdot\mid S_1=s_0+1)=\bigl(\tfrac14,\tfrac12,\tfrac14\bigr)
+  =\tfrac12\bigl(\tfrac18,\tfrac34,\tfrac18\bigr)+\tfrac12\bigl(\tfrac38,\tfrac14,\tfrac38\bigr),
+  \]
+  où les triplets donnent les probabilités des pas $+1,0,-1$ après $u$. Il n'existe donc
+  aucun arbitrage dans ce modèle.
+\item \emph{Zéro} ($\mathcal A=\{\tfrac14,\tfrac38\}$) : le gain vaut $0$ ou $\tfrac18$ ;
+  c'est un arbitrage. La seule décomposition de $\Pt_0(\,\cdot\mid S_1=s_0+1)$ donne un poids
+  nul à la valeur $\tfrac38$, et la marge $\eta^\star$ vaut $0$.
+\item \emph{Comp.} ($\mathcal A=\{\tfrac14\}$, règle compatible) : le gain est nul et le
+  critère est satisfait.
+\end{itemize}
+\end{exemple}
+
+\begin{table}[t]
+\centering
+\caption{\Cref{ex:strategie} ($N=2$, $\alpha_0\equiv\tfrac14$). Colonnes : ensemble
+$\mathcal A$ des valeurs possibles de $\alpha_1(u)$ ; valeurs du
+gain~\eqref{eq:gain-strategie} sur la branche $S_1=s_0+1$ ; nombre d'issues $|\Omh|$ ; marge
+$\eta^\star$ du test de mélange (\cref{alg:melange}, minimum sur les états ; « --- » :
+aucune décomposition, même à poids de signe quelconque) ; valeur $g^\star$ du programme
+linéaire de recherche d'arbitrage (\cref{alg:arbitrage}) ; existence d'un arbitrage
+($g^\star>\tau$). Le critère est satisfait si et seulement si $\eta^\star>\tau$.}
+\label{tab:strategie}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Cas & $\mathcal A$ & gain sur $S_1=s_0+1$ & $|\Omh|$ & $\eta^\star$ & $g^\star$ & arbitrage \\
+\midrule
+Dét.  & $\{\tfrac38\}$ & $\NumExThreeDetGainLow$ & $\NumExThreeDetOutcomes$ &
+  $\NumExThreeDetEta$ & $\NumExThreeDetValue$ & \NumExThreeDetVerdict \\
+Mél.  & $\{\tfrac18,\tfrac38\}$ & $\NumExThreeMixGainLow$ ou $\NumExThreeMixGainHigh$ &
+  $\NumExThreeMixOutcomes$ & $\NumExThreeMixEta$ & $\NumExThreeMixValue$ &
+  \NumExThreeMixVerdict \\
+Zéro  & $\{\tfrac14,\tfrac38\}$ & $\NumExThreeZeroGainLow$ ou $\NumExThreeZeroGainHigh$ &
+  $\NumExThreeZeroOutcomes$ & $\NumExThreeZeroEta$ & $\NumExThreeZeroValue$ &
+  \NumExThreeZeroVerdict \\
+Comp. & $\{\tfrac14\}$ & $\NumExThreeCompGainLow$ & $\NumExThreeCompOutcomes$ &
+  $\NumExThreeCompEta$ & $\NumExThreeCompValue$ & \NumExThreeCompVerdict \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+La colonne $g^\star$ du \cref{tab:strategie} distingue deux sortes d'arbitrage. Dans le cas
+« Dét. », $g^\star=|\Omh|$ : une stratégie rapporte exactement $1$ sur chaque issue. Il
+n'existe alors aucune probabilité martingale, même nulle sur certaines issues ; c'est l'échec
+de la version~(b) du \cref{lem:stiemke}. Dans le cas « Zéro », $g^\star=\NumExThreeZeroValue$
+est le nombre d'issues qui suivent l'étiquette $\tfrac38$ : une probabilité martingale existe
+si l'on accepte de donner une masse nulle à ces issues, et les arbitrages ne rapportent que
+sur elles.
+
+\subsection{La probabilité \texorpdfstring{$Q$}{Q} du cas « Mél. »}
+
+La formule~\eqref{eq:Q-produit} donne $Q$ explicitement. Sur la branche $S_1=s_0+1$, chaque
+étiquette a la probabilité conditionnelle $\NumExFourCondWeight$, et la loi du pas suivant
+est celle de la cotation de la date $1$. Le \cref{tab:Q} donne
+$Q(C_1=c,\ S_2-S_1=e\mid S_1=s_0+1)$. La dernière ligne est la loi du second pas sous
+$\Pt_0(\,\cdot\mid S_1=s_0+1)$ : la relation~\eqref{eq:mvm} en $t=0$ est vérifiée. Pour le
+payoff $H_{++}$, on retrouve
+$\E_Q[\pi_1(H_{++})]=w(u,\tfrac18)\cdot\tfrac18+w(u,\tfrac38)\cdot\tfrac38
+=\NumExFourMeanCheck=\pi_0(H_{++})$.
+
+\begin{table}[t]
+\centering
+\caption{Cas « Mél. » de l'\cref{ex:strategie} : probabilités
+$Q(C_1=c,\ S_2-S_1=e\mid S_1=s_0+1)$. Chaque ligne d'étiquette est le produit de
+$Q(C_1=c\mid S_1=s_0+1)=\NumExFourCondWeight$ et de la loi $(c,1-2c,c)$ cotée en $1$. La
+dernière ligne est la somme des deux lignes ; elle est égale à la loi du second pas sous
+$\Pt_0$.}
+\label{tab:Q}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+ & $e=+1$ & $e=0$ & $e=-1$ \\
+\midrule
+$c=\tfrac18$ & $\NumExFourUpLow$ & $\NumExFourFlatLow$ & $\NumExFourUpLow$ \\
+$c=\tfrac38$ & $\NumExFourUpHigh$ & $\NumExFourFlatHigh$ & $\NumExFourUpHigh$ \\
+\midrule
+somme & $\NumExFourUpSum$ & $\NumExFourFlatSum$ & $\NumExFourUpSum$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Absence de $Q$ dans le cas « Dét. ».}
+Supposons que $Q$ vérifie~\eqref{eq:martingale-ad}. Le prix de la digitale $D$ est une
+$Q$-martingale : $\pi_0(D)=\E_Q[\pi_1(D)]=Q(S_1=s_0+1)$, donc
+$Q(S_1=s_0+1)=\NumExFourQDigital$. Le prix de $H_{++}$ est aussi une $Q$-martingale et vaut
+$\tfrac38$ en $1$ sur la branche $S_1=s_0+1$ : $\tfrac1{16}=Q(S_1=s_0+1)\cdot\tfrac38$, donc
+$Q(S_1=s_0+1)=\NumExFourQTwoUps$. Les deux processus de prix demandent deux valeurs
+différentes de la même probabilité ; aucune $Q$ n'existe.
+
+\subsection{Non-unicité de \texorpdfstring{$Q$}{Q}}
+
+\begin{exemple}[Trois valeurs possibles]\label{ex:trois-valeurs}
+Reprenons l'\cref{ex:strategie} avec $\mathcal A=\{\tfrac18,\tfrac14,\tfrac38\}$. Notons
+$p_c=Q(C_1=c\mid S_1=s_0+1)$. La relation~\eqref{eq:melange-conditionnel} s'écrit
+$\sum_c p_c\,(c,1-2c,c)=(\tfrac14,\tfrac12,\tfrac14)$ et $\sum_c p_c=1$ ; elle équivaut à
+$p_{1/8}=p_{3/8}$. Toute valeur $p_1=p_{1/8}\in\left]0,\tfrac12\right[$, avec
+$p_{1/4}=1-2p_1$, donne une probabilité $Q$ qui vérifie le critère. Les prix en $0$ des
+payoffs $H:\Om\to\R$ ne dépendent pas de $p_1$, car ils ne dépendent que de
+$\Pt_0=S_\#Q$.
+
+Considérons un instrument qui paie à la date $1$ le montant
+\[
+Y=\bigl(\pi_1(H_{++})-\alpha_0(u)\bigr)^+=\bigl(\alpha_1(u)-\tfrac14\bigr)^+\,
+\ind\{S_1=s_0+1\}.
+\]
+Son paiement dépend d'un prix futur. Si l'on ajoute $Y$ au marché avec un prix $y_0$ en
+$0$, le \cref{thm:principal}, appliqué au marché élargi, impose $y_0=\E_Q[Y]$, soit
+\[
+y_0=Q(S_1=s_0+1)\,p_1\,\bigl(\tfrac38-\tfrac14\bigr)=\NumExFiveFactor\,p_1 .
+\]
+L'ensemble des prix sans arbitrage de $Y$ est donc
+$\left]0,\tfrac1{64}\right[$, et un prix coté identifie $p_1$. Par exemple
+$y_0=\NumExFivePrice$ donne $p_1=\NumExFiveRecovered$. Sans un tel instrument, $p_1$ n'est
+pas identifié ; la sélection entropique de la \cref{sec:calibration} donne
+$p_1=\NumExFiveEntropicPOne$ et le prix $\NumExFiveEntropicPrice$.
+\end{exemple}
+
+\subsection{La moyenne au premier nœud ne suffit pas}
+
+\begin{exemple}[Moyenne correcte, arbitrage]\label{ex:piege}
+Soit $N=3$, $a=\NumExSixA$, $\gamma=\NumExSixGamma$, et $\Pt_0$ la cotation de paramètres
+$\alpha\equiv a$. À la date $1$, sur la branche $S_1=s_0+1$, la cotation est $R^{a+\gamma}$
+ou $R^{a-\gamma}$, soit des paramètres constants égaux à $\NumExSixHigh$ ou $\NumExSixLow$ sur
+tout le sous-arbre de $u$ ; sur les autres branches, la recalibration est compatible. Avec
+des poids égaux, la moyenne~\eqref{eq:barycentre} au nœud $u$ vaut $a$ : la condition du
+\cref{cor:barycentre} est satisfaite.
+
+Soient les trois digitales
+\[
+H=\ind\{S_3=s_0+3\},\qquad H'=\ind\{S_2=s_0+2\},\qquad D=\ind\{S_1=s_0+1\},
+\]
+qui valent $1$ respectivement sur un seul chemin, sur un seul nœud de profondeur $2$ et sur le
+nœud $u$. Leurs prix en $0$ sont $a^3$, $a^2$ et $a$. Le portefeuille $\Pi=H-2aH'+a^2D$ coûte
+$a^3-2a^3+a^3=0$. Sur la branche $S_1=s_0+1$, avec des paramètres $b$ cotés en $1$, il vaut en
+$1$
+\[
+b^2-2ab+a^2=(b-a)^2=\gamma^2=\NumExSixGain>0
+\]
+pour les deux valeurs $b=a\pm\gamma$ ; il vaut $0$ ailleurs. Le revendre en $1$ est un
+arbitrage.
+
+La cotation $\Pt_0$ compatible avec ces deux cotations futures est le mélange
+$\Pt_0(\,\cdot\mid S_1=s_0+1)=\tfrac12R^{a+\gamma}+\tfrac12R^{a-\gamma}$. D'après la
+formule~\eqref{eq:alpha-melange}, ses paramètres sur le sous-arbre de $u$ sont
+\[
+\alpha(u)=a,\qquad \alpha(u{+})=\alpha(u{-})=\frac{a^2+\gamma^2}{a}=\NumExSixAlphaUpDec,
+\qquad \alpha(u0)=a-\frac{2\gamma^2}{1-2a}=\NumExSixAlphaZeroDec .
+\]
+Avec cette cotation de départ, le critère est satisfait. Le \cref{tab:piege} compare les
+deux cotations de départ.
+\end{exemple}
+
+\begin{table}[t]
+\centering
+\caption{\Cref{ex:piege} ($N=3$). « Const. » : cotation de départ de paramètres
+$\alpha\equiv\tfrac14$. « Bary. » : cotation de départ égale au mélange des deux cotations
+futures sur la branche $S_1=s_0+1$. Colonnes comme au \cref{tab:strategie}.}
+\label{tab:piege}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Cotation de départ & $|\Omh|$ & $\eta^\star$ & $g^\star$ & arbitrage \\
+\midrule
+Const. & $\NumExSixConstOutcomes$ & $\NumExSixConstEta$ & $\NumExSixConstValue$ &
+  \NumExSixConstVerdict \\
+Bary.  & $\NumExSixBaryOutcomes$ & $\NumExSixBaryEta$ & $\NumExSixBaryValue$ &
+  \NumExSixBaryVerdict \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+L'\cref{ex:piege} montre que la condition dynamique porte sur tous les nœuds du sous-arbre,
+avec des corrections d'ordre deux : l'écart $\alpha(u{+})-a=\gamma^2/a$ est proportionnel à
+la variance des paramètres futurs. La \cref{sec:hjm} donne la forme générale de cette
+correction.

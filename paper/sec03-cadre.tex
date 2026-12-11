@@ -1,0 +1,172 @@
+\section{Arbre trinomial et probabilités martingales}
+\label{sec:cadre}
+
+Cette section fixe les objets sur lesquels portent toutes les sections suivantes : les
+chemins, les nœuds, les probabilités martingales et leur paramétrisation.
+
+\subsection{Chemins et nœuds}
+
+\begin{definition}[Chemins, nœuds, sous-arbres]\label{def:arbre}
+Soient $N\ge1$ un entier et $s_0\in\Z$. On note $\Ec=\{-1,0,+1\}$.
+\begin{enumerate}[label=(\alph*)]
+\item Un \emph{chemin} est un vecteur $\omega=(\omega_0,\dots,\omega_N)\in\Z^{N+1}$ tel que
+  $\omega_0=s_0$ et $\omega_{k+1}-\omega_k\in\Ec$ pour $0\le k<N$. L'ensemble des chemins est
+  noté $\Om$ ; il a $3^N$ éléments.
+\item Pour $0\le k\le N$, un \emph{nœud de profondeur $k$} est un vecteur
+  $v=(v_0,\dots,v_k)$ tel que $v_0=s_0$ et $v_{j+1}-v_j\in\Ec$. On note $V_k$ l'ensemble des
+  nœuds de profondeur $k$, $V=\bigcup_{k=0}^N V_k$ et $\Vi=\bigcup_{k=0}^{N-1}V_k$ l'ensemble
+  des \emph{nœuds internes}. La \emph{racine} est $r=(s_0)$. On note $|v|=k$ la profondeur de
+  $v\in V_k$.
+\item Pour $v\in V_k$ avec $k<N$ et $e\in\Ec$, l'\emph{enfant} $ve\in V_{k+1}$ est le vecteur
+  $(v_0,\dots,v_k,v_k+e)$. On écrit $v{+}$, $v0$, $v{-}$ pour $e=+1,0,-1$.
+\item Pour $\omega\in\Om$ et $k\le N$, on note $\omega_{0:k}=(\omega_0,\dots,\omega_k)\in V_k$.
+  Pour $v\in V_k$, le \emph{sous-arbre} de $v$ est l'ensemble des chemins qui prolongent $v$ :
+  \[
+  \Om(v)=\{\omega\in\Om:\ \omega_{0:k}=v\},\qquad |\Om(v)|=3^{N-k}.
+  \]
+  On écrit $w\succeq v$ quand le nœud $w$ prolonge le nœud $v$.
+\end{enumerate}
+\end{definition}
+
+Deux nœuds distincts de même profondeur peuvent porter le même dernier cours : par exemple
+$(s_0,s_0+1,s_0+1)$ et $(s_0,s_0,s_0+1)$. L'arbre est \emph{non recombinant} parce que ces deux
+nœuds sont distincts : la loi de la suite du chemin peut dépendre du chemin passé. Les nœuds
+internes sont au nombre de
+\begin{equation}\label{eq:nb-noeuds}
+|\Vi|=\sum_{k=0}^{N-1}3^k=\frac{3^N-1}{2}.
+\end{equation}
+
+\subsection{Variables aléatoires et valeurs observées}
+
+Le processus des cours est l'application coordonnée $S=(S_0,\dots,S_N)$ définie sur
+l'ensemble des issues. Sur $\Om$, on pose $S_k(\omega)=\omega_k$ ; on note
+$S_{0:k}=(S_0,\dots,S_k)$, qui prend ses valeurs dans $V_k$, et l'on voit $S$ comme une
+variable aléatoire à valeurs dans $\Om$. À partir de la \cref{sec:recalibration}, l'ensemble
+des issues sera plus grand que $\Om$, et $S$ sera encore la coordonnée « chemin ». Le chemin
+effectivement réalisé est noté $s=(s_0,\dots,s_N)$ ; à la date $t$, l'observateur connaît son
+début $s_{0:t}$. Ainsi $\{S_1=s_1\}$ est un événement, tandis que $s_1$ est un nombre.
+
+\subsection{Probabilités martingales}
+
+Une probabilité $P$ sur $\Om$ est un vecteur $(P(\omega))_{\omega\in\Om}$ de nombres positifs
+de somme $1$. La \emph{masse du nœud} $v\in V_k$ sous $P$ est
+\begin{equation}\label{eq:masse-noeud}
+\rho_P(v)=P\bigl(\Om(v)\bigr)=P(S_{0:k}=v).
+\end{equation}
+Les masses des nœuds vérifient $\rho_P(v)=\rho_P(v{+})+\rho_P(v0)+\rho_P(v{-})$ pour
+$v\in\Vi$.
+
+\begin{definition}[Probabilités martingales]\label{def:martingale}
+Soit $v\in V$. On note $\Mc(v)$ l'ensemble des probabilités $P$ sur $\Om$ telles que
+\begin{enumerate}[label=(\alph*)]
+\item $P(\Om(v))=1$ ;
+\item $\rho_P(w{+})=\rho_P(w{-})$ pour tout nœud interne $w\succeq v$.
+\end{enumerate}
+On note $\Me(v)$ l'ensemble des $P\in\Mc(v)$ telles que $P(\omega)>0$ pour tout
+$\omega\in\Om(v)$. L'exposant « e » rappelle que ces probabilités sont équivalentes à la
+probabilité uniforme sur $\Om(v)$.
+\end{definition}
+
+La condition~(b) est la propriété de martingale du cours. En effet, pour $w\in V_k$ avec
+$\rho_P(w)>0$, le pas $S_{k+1}-S_k$ vaut $+1$, $0$ ou $-1$ et
+\begin{equation}\label{eq:esperance-pas}
+\E_P\bigl[S_{k+1}-S_k\mid S_{0:k}=w\bigr]
+=\frac{\rho_P(w{+})-\rho_P(w{-})}{\rho_P(w)} .
+\end{equation}
+Cette espérance conditionnelle est nulle si et seulement si $\rho_P(w{+})=\rho_P(w{-})$. Si
+$\rho_P(w)=0$, la condition~(b) est satisfaite d'office. Les contraintes qui définissent
+$\Mc(v)$ sont donc \emph{linéaires} en le vecteur $(P(\omega))_\omega$.
+
+\subsection{Paramétrisation par les paramètres de hausse}
+
+Pour $P\in\Me(v)$ et un nœud interne $w\succeq v$, on définit le \emph{paramètre de hausse}
+\begin{equation}\label{eq:alpha}
+\alpha_P(w)=\frac{\rho_P(w{+})}{\rho_P(w)}=P\bigl(S_{k+1}=w_k+1\mid S_{0:k}=w\bigr),
+\qquad k=|w| .
+\end{equation}
+Il est noté $p_+(w)$ dans le notebook ; comme $\rho_P(w{+})=\rho_P(w{-})$, la probabilité de
+baisse $p_-(w)$ lui est égale.
+
+\begin{lemme}[Paramétrisation]\label{lem:alpha}
+Soit $v\in V$ et notons $\Vi(v)$ l'ensemble des nœuds internes qui prolongent $v$.
+\begin{enumerate}[label=(\alph*)]
+\item Pour $P\in\Me(v)$ et $w\in\Vi(v)$, on a $0<\alpha_P(w)<\tfrac12$, et pour tout
+  $\omega\in\Om(v)$,
+  \begin{equation}\label{eq:produit}
+  P(\omega)=\prod_{k=|v|}^{N-1} p\bigl(\omega_{0:k},\,\omega_{k+1}-\omega_k\bigr),
+  \end{equation}
+  où $p(w,{+1})=p(w,{-1})=\alpha_P(w)$ et $p(w,0)=1-2\alpha_P(w)$.
+\item Réciproquement, pour toute fonction $\alpha:\Vi(v)\to\left]0,\tfrac12\right[$, la
+  formule~\eqref{eq:produit} définit une probabilité $P\in\Me(v)$ telle que $\alpha_P=\alpha$.
+\end{enumerate}
+L'application $P\mapsto\alpha_P$ est donc une bijection de $\Me(v)$ sur
+$\left]0,\tfrac12\right[^{\Vi(v)}$, et
+$|\Vi(v)|=(3^{N-|v|}-1)/2$.
+\end{lemme}
+
+La preuve est en \cref{app:preuves}. Pour $N=2$ et $v=r$, il y a $(9-1)/2=4$ paramètres :
+$\alpha(r)$, $\alpha(r{+})$, $\alpha(r0)$ et $\alpha(r{-})$. La racine porte son propre
+paramètre, qui fixe la loi du premier pas ; les trois autres fixent la loi du second pas
+selon le premier. Pour $P\in\Mc(v)\setminus\Me(v)$, certains nœuds ont une masse nulle et
+$\alpha_P$ n'y est pas défini ; la formule~\eqref{eq:produit} avec
+$\alpha:\Vi(v)\to[0,\tfrac12]$ décrit encore tous les éléments de $\Mc(v)$, mais sans unicité.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=1cm,y=0.62cm,
+  nd/.style={circle,fill=black,inner sep=1.2pt},
+  lab/.style={font=\scriptsize}]
+\node[nd,label={[lab]left:$s_0$}] (r) at (0,0) {};
+\node[nd,label={[lab]above:$r{+}$}] (a) at (3.6,3) {};
+\node[nd,label={[lab]above:$r0$}] (b) at (3.6,0) {};
+\node[nd,label={[lab]below:$r{-}$}] (c) at (3.6,-3) {};
+\draw (r)--(a) node[lab,midway,above,sloped] {$\alpha(r)$};
+\draw (r)--(b) node[lab,midway,above] {$1-2\alpha(r)$};
+\draw (r)--(c) node[lab,midway,below,sloped] {$\alpha(r)$};
+\foreach \p/\y/\n in {a/3/r{+},b/0/r0,c/-3/r{-}}{
+  \node[nd] (\p1) at (7.4,\y+1) {};
+  \node[nd] (\p2) at (7.4,\y) {};
+  \node[nd] (\p3) at (7.4,\y-1) {};
+  \draw (\p)--(\p1) node[lab,midway,above,sloped] {$\alpha(\n)$};
+  \draw (\p)--(\p2);
+  \draw (\p)--(\p3) node[lab,midway,below,sloped] {$\alpha(\n)$};
+}
+\node[lab,right] at (a1) {$s_0+2$};
+\node[lab,right] at (a2) {$s_0+1$};
+\node[lab,right] at (a3) {$s_0$};
+\node[lab,right] at (b1) {$s_0+1$};
+\node[lab,right] at (b2) {$s_0$};
+\node[lab,right] at (b3) {$s_0-1$};
+\node[lab,right] at (c1) {$s_0$};
+\node[lab,right] at (c2) {$s_0-1$};
+\node[lab,right] at (c3) {$s_0-2$};
+\node[lab] at (0,-4.8) {$t=0$};
+\node[lab] at (3.6,-4.8) {$t=1$};
+\node[lab] at (7.4,-4.8) {$t=2$};
+\end{tikzpicture}
+\caption{Arbre trinomial non recombinant pour $N=2$. Les feuilles sont les $9$ chemins ;
+le nombre à droite de chaque feuille est le cours final $\omega_2$. Les quatre paramètres
+$\alpha(r),\alpha(r{+}),\alpha(r0),\alpha(r{-})$ déterminent une probabilité martingale
+(\cref{lem:alpha}) ; une arête horizontale porte la probabilité $1-2\alpha$ du nœud dont elle
+part. Les feuilles $r{+}0$ et $r0{+}$ ont le même cours $s_0+1$ mais sont des chemins
+distincts.}
+\label{fig:arbre}
+\end{figure}
+
+\subsection{Mélanges de probabilités martingales}
+\label{sec:melanges}
+
+L'ensemble $\Mc(v)$ est convexe, car ses contraintes sont linéaires. Les paramètres $\alpha$
+d'un mélange ne sont pourtant pas le mélange des paramètres. Soient $P^1,P^2\in\Me(v)$,
+$\lambda\in\left]0,1\right[$ et $P=\lambda P^1+(1-\lambda)P^2$. Pour $w\in\Vi(v)$, la
+définition~\eqref{eq:alpha} donne
+\begin{equation}\label{eq:alpha-melange}
+\alpha_P(w)=\frac{\lambda\,\rho_{P^1}(w)\,\alpha_{P^1}(w)+(1-\lambda)\,\rho_{P^2}(w)\,\alpha_{P^2}(w)}
+{\lambda\,\rho_{P^1}(w)+(1-\lambda)\,\rho_{P^2}(w)} .
+\end{equation}
+Le paramètre du mélange est une moyenne des paramètres, pondérée par les masses du nœud $w$
+sous chaque composante. Au nœud $v$ lui-même, $\rho_{P^1}(v)=\rho_{P^2}(v)=1$ et la relation
+devient linéaire : $\alpha_P(v)=\lambda\alpha_{P^1}(v)+(1-\lambda)\alpha_{P^2}(v)$. Aux nœuds
+plus profonds, les poids dépendent des composantes. Pour cette raison, les critères de mélange
+des sections suivantes s'écrivent sur les probabilités des chemins (ou sur les masses des
+nœuds), qui sont des variables linéaires, et non sur les paramètres $\alpha$.
