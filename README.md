@@ -1,7 +1,7 @@
 # Arbitrage dynamique sur l'arbre trinomial
 
 Note de travail : *Recalibration des probabilités de prix sur un arbre trinomial et absence
-d'arbitrage dynamique* (44 pages, en français).
+d'arbitrage dynamique* (46 pages, en français).
 
 ## Résultat principal
 

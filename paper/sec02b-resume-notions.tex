@@ -1,0 +1,116 @@
+\section{Résumé des notions : modèle, prix, arbitrage}
+\label{sec:resume}
+
+Cette section résume les objets et les résultats de la note, sans démonstration. Elle peut
+être lue seule. Chaque paragraphe renvoie à la définition ou au résultat détaillé.
+
+\paragraph{Chemins.}
+Soient $N\ge1$ et $s_0\in\Z$. Un chemin est un vecteur $\omega=(\omega_0,\dots,\omega_N)$ avec
+$\omega_0=s_0$ et $\omega_{k+1}-\omega_k\in\{-1,0,+1\}$ ; $\Om$ est l'ensemble des $3^N$
+chemins (\cref{def:arbre}). Le processus des cours $S=(S_0,\dots,S_N)$, défini par
+$S_k(\omega)=\omega_k$, est une variable aléatoire ; le chemin observé $s$ est une valeur. On
+note $S_{0:t}$ et $s_{0:t}$ les débuts de longueur $t$, et $\Om(v)$ l'ensemble des chemins qui
+prolongent un début $v$.
+
+\paragraph{Payoffs et prix.}
+Un payoff est une fonction $H:\Om\to\R$, payée à la date $N$ ; le taux d'intérêt est nul. À la
+date $t$, le marché cote une probabilité $\Pt_t$ portée par $\Om(s_{0:t})$, et le prix de $H$
+est $\pi_t(H)=\E_{\Pt_t}[H]$. Le titre d'Arrow--Debreu $\ind_\omega$, qui vaut $1$ sur le seul
+chemin $\omega$, a le prix $\Pt_t(\omega)$. À la date $N$, le chemin est connu et
+$\Pt_N=\delta_s$.
+
+\paragraph{Probabilités martingales.}
+Une probabilité $P$ portée par $\Om(v)$ est martingale si
+$\E_P[S_{k+1}-S_k\mid S_{0:k}]=0$ pour tout $k$. En chaque nœud $w$, les probabilités
+conditionnelles de hausse et de baisse sont alors égales à un même paramètre $\alpha(w)$, et
+la loi du pas suivant est $(\alpha(w),1-2\alpha(w),\alpha(w))$. On note $\Mc(v)$ l'ensemble de
+ces probabilités et $\Me(v)$ le sous-ensemble de celles qui chargent chaque chemin. On a
+$P\in\Me(v)$ si et seulement si $\alpha(w)\in\left]0,\tfrac12\right[$ en chaque nœud
+(\cref{lem:alpha}).
+
+\paragraph{Stratégies et gains.}
+Une stratégie statique achète à la date $0$ un payoff $H$ au prix $\pi_0(H)$ et échange le
+sous-jacent ; son gain est
+\[
+G=H-\pi_0(H)+\sum_{k<N}\varphi_k(S_{0:k})\,(S_{k+1}-S_k).
+\]
+Une stratégie dynamique détient entre $t$ et $t+1$ une position $\theta_t\in\R^{\Om}$ en titres
+$\ind_\omega$, fonction de l'information de la date $t$ ; son gain est
+\[
+G_\theta=\sum_{t<N}\sum_{\omega\in\Om}\theta_t(\omega)\,\bigl(\Pt_{t+1}(\omega)-\Pt_t(\omega)\bigr)
+\]
+(\cref{def:arbitrage-dynamique}).
+
+\paragraph{Arbitrage.}
+Un arbitrage est une stratégie de coût nul dont le gain est positif ou nul sur toutes les
+issues possibles et strictement positif sur au moins une issue. La notion faible d'arbitrage
+demande un gain strictement positif sur chaque issue ; l'absence d'arbitrage faible est donc
+une condition plus faible que l'absence d'arbitrage.
+
+\paragraph{Absence d'arbitrage statique.}
+À une date $t$, il n'existe pas d'arbitrage si et seulement si $\Pt_t\in\Me(s_{0:t})$
+(\cref{prop:statique}). L'outil est le lemme de Stiemke : un sous-espace $L\subset\R^n$ ne
+rencontre $\R^n_+$ qu'en $0$ si et seulement si $L^\perp$ contient un vecteur à coordonnées
+strictement positives (\cref{lem:stiemke}). L'ordre convexe des marginales (théorème de
+Strassen) garantit seulement l'existence d'un élément de $\Mc$, et non de $\Me$ : le paramètre
+$\alpha=\tfrac12$ donne une probabilité martingale qui ne charge pas le chemin constant
+(\cref{ex:alpha-demi}).
+
+\paragraph{Modèle de recalibration.}
+Un modèle de recalibration est la liste finie des scénarios de cotations futures que l'agent
+juge possibles ; il ne contient pas de probabilité d'occurrence (\cref{def:modele}). Les
+issues sont les vecteurs $\omh=(\omega,c_1,\dots,c_{N-1})$, où l'étiquette $c_t$ identifie la
+cotation de la date $t$. L'information de la date $t$ est la tribu
+$\Gc_t=\sigma(S_{0:t},C_{1:t})$ ; ses états sont les valeurs $h=(s_{0:t},c_{1:t})$, et le
+modèle associe à chacun une cotation $\Pt_t(h)\in\Me(s_{0:t})$. La recalibration est
+compatible si $\Pt_{t+1}=\Pt_t(\,\cdot\mid S_{0:t+1}=s_{0:t+1})$ ; elle est déterministe si
+chaque pas n'a qu'une cotation suivante possible.
+
+\paragraph{Absence d'arbitrage dynamique.}
+Le \cref{thm:principal} établit l'équivalence des quatre assertions suivantes.
+\begin{enumerate}[label=(\roman*)]
+\item Il n'existe pas d'arbitrage dynamique.
+\item Il existe une probabilité $Q$ sur les issues, avec $Q(\omh)>0$ pour tout $\omh$, telle
+  que $\Pt_t(\omega)=\E_Q[\Pt_{t+1}(\omega)\mid\Gc_t]$ pour tous $\omega$ et $t$.
+\item Il existe une telle $Q$ avec $\Pt_t(A)=Q(S\in A\mid\Gc_t)$ pour tout ensemble de chemins
+  $A$ et toute date $t$.
+\item En chaque état $h$, $\Pt_t(h)=\sum_{h'}w_h(h')\,\Pt_{t+1}(h')$, où $h'$ parcourt les états
+  suivants et $w_h(h')>0$.
+\end{enumerate}
+L'implication (ii)$\Rightarrow$(i) vient de l'égalité $\E_Q[G_\theta]=0$ : un gain positif ou
+nul, d'espérance nulle sous une probabilité qui charge chaque issue, est nul partout.
+L'implication (i)$\Rightarrow$(ii) applique le lemme de Stiemke à l'espace des gains.
+
+\paragraph{Rôle de $Q$.}
+La probabilité $Q$ est un système de prix sous lequel tous les prix cotés sont des
+martingales ; ce n'est pas une probabilité d'occurrence. Son image par $S$ est $\Pt_0$. Le
+critère combine deux propriétés de martingale : pour chaque date $t$, $S$ est une martingale
+sous $\Pt_t$ (condition statique) ; pour chaque chemin $\omega$, $t\mapsto\Pt_t(\omega)$ est une
+martingale sous $Q$ (condition dynamique). La première propriété n'implique pas la seconde.
+
+\paragraph{Règle connue, règle inconnue.}
+Si la règle de recalibration est connue, on teste la condition~(iv) ; une règle déterministe
+et incompatible crée un arbitrage (\cref{cor:deterministe}). Si la règle est inconnue, au sens
+où toute cotation de $\Me$ est un scénario possible, aucune stratégie n'est un arbitrage dans
+tous les scénarios (\cref{thm:robuste}) ; seules restent les contraintes statiques.
+
+\paragraph{Densités risque-neutres.}
+On note $q_t(T,x)=\Pt_t(S_T=x)$ et $U_t(T,x)=\sum_yq_t(T,y)\,|y-x|$. La condition statique
+s'écrit $0<U_t(T+1,x)-U_t(T,x)<q_t(T,x)$ (\cref{prop:rnd-statique}). La condition dynamique
+s'écrit $q_t(T,\cdot)=Q(S_T\in\cdot\mid\Gc_t)$, avec la même probabilité $Q$ pour toutes les
+maturités $T$ (\cref{thm:rnd-dynamique}).
+
+\paragraph{Exemple.}
+Soit $N=2$, une cotation de départ de paramètres $\alpha_0\equiv\NumExThreeAlpha$ et
+$u=(s_0,s_0+1)$. On note $\alpha_1(u)$ le paramètre coté à la date $1$ au nœud $u$. Acheter
+$\ind\{S_1=s_0+1,\ S_2=s_0+2\}$ (prix $\NumExThreePriceUU$) et vendre $\tfrac14$ d'unité de
+$\ind\{S_1=s_0+1\}$ (prix $\NumExThreePriceDigital$) coûte $\NumExThreeCost$ et rapporte
+$(\alpha_1(u)-\tfrac14)\,\ind\{S_1=s_0+1\}$. Si la seule cotation possible est
+$\alpha_1(u)=\tfrac38$, le gain vaut $\tfrac18$ sur la branche $S_1=s_0+1$ et $0$ ailleurs :
+c'est un arbitrage. Si $\alpha_1(u)\in\{\tfrac18,\tfrac38\}$, l'égalité
+\[
+\bigl(\tfrac14,\tfrac12,\tfrac14\bigr)=\tfrac12\bigl(\tfrac18,\tfrac34,\tfrac18\bigr)
++\tfrac12\bigl(\tfrac38,\tfrac14,\tfrac38\bigr)
+\]
+entre lois du second pas réalise la condition~(iv), et il n'existe pas d'arbitrage
+(\cref{ex:strategie}).
